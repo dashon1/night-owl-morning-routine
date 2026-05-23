@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning Routine Design for Night Owls | Optimize Your Biological Prime Time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       CSS CUSTOM PROPERTIES
+       ============================================ */
+    :root {
+      --accent: #E8A020;
+      --accent-dark: #C78A18;
+      --ink: #1A1A2E;
+      --muted: #6B6B7B;
+      --rule: #E8E8EC;
+      --paper: #FAFAFA;
+      --dark-bg: #1A1A2E;
+      --card-bg: #FFFFFF;
+      --success: #2E7D32;
+      --font-display: 'Merriweather', Georgia, serif;
+      --font-body: 'Inter', -apple-system, sans-serif;
+    }
+
+    /* ============================================
+       RESET & BASE
+       ============================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* ============================================
+       NAVIGATION
+       ============================================ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(26, 26, 46, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 16px 24px;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar-brand {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .navbar-links a {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.8);
+      transition: color 0.2s;
+    }
+
+    .navbar-links a:hover {
+      color: var(--accent);
+    }
+
+    .navbar-cta {
+      background: var(--accent);
+      color: var(--ink);
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+
+    .navbar-cta:hover {
+      background: var(--accent-dark);
+    }
+
+    /* ============================================
+       HERO SECTION
+       ============================================ */
+    .hero {
+      background: var(--dark-bg);
+      padding: 140px 24px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(232, 160, 32, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(232, 160, 32, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(232, 160, 32, 0.2);
+      color: var(--accent);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700;
+      color: #FFFFFF;
+      max-width: 800px;
+      margin: 0 auto 20px;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 600px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--ink);
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      transition: all 0.2s;
+      margin-bottom: 16px;
+    }
+
+    .hero-cta:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .hero-note {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat .num {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .hero-stat .lbl {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ============================================
+       PROBLEM SECTION
+       ============================================ */
+    .problem {
+      padding: 80px 24px;
+      background: #FFFFFF;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .problem-card {
+      background: #FFF5F5;
+      border-radius: 12px;
+      padding: 24px;
+      border-left: 4px solid #E53935;
+    }
+
+    .problem-card h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .problem-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ============================================
+       WHAT'S INSIDE SECTION
+       ============================================ */
+    .whats-inside {
+      padding: 80px 24px;
+      background: var(--paper);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .feature-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--rule);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--dark-bg) 0%, #3D3D5C 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: var(--accent);
+      font-size: 20px;
+    }
+
+    .feature-card h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .bonus-bar {
+      background: linear-gradient(135deg, var(--dark-bg) 0%, #2D2D44 100%);
+      border-radius: 12px;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #FFFFFF;
+    }
+
+    .bonus-bar .badge {
+      background: var(--accent);
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .bonus-bar p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* ============================================
+       PRICING SECTION
+       ============================================ */
+    .pricing {
+      padding: 80px 24px;
+      background: #FFFFFF;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 32px;
+      border: 2px solid var(--rule);
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 8px 32px rgba(232, 160, 32, 0.15);
+    }
+
+    .pricing-card.featured::before {
+      content: 'Best Value';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: var(--ink);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pricing-tier {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .pricing-card h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .pricing-card .desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .pricing-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pricing-amount .price {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .pricing-amount .currency {
+      font-size: 20px;
+      color: var(--muted);
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 8px 0;
+      font-size: 14px;
+    }
+
+    .pricing-features li::before {
+      content: '';
+      width: 20px;
+      height: 20px;
+      background: var(--success);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");
+      background-size: 12px;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .pricing-cta {
+      display: block;
+      text-align: center;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+
+    .pricing-card:not(.featured) .pricing-cta {
+      background: var(--dark-bg);
+      color: #FFFFFF;
+    }
+
+    .pricing-card:not(.featured) .pricing-cta:hover {
+      background: #2D2D44;
+    }
+
+    .pricing-card.featured .pricing-cta {
+      background: var(--accent);
+      color: var(--ink);
+    }
+
+    .pricing-card.featured .pricing-cta:hover {
+      background: var(--accent-dark);
+    }
+
+    .pricing-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
+    /* ============================================
+       FAQ SECTION
+       ============================================ */
+    .faq {
+      padding: 80px 24px;
+      background: var(--paper);
+    }
+
+    .faq-list {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: #FFFFFF;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-body);
+    }
+
+    .faq-question:hover {
+      background: #FAFAFA;
+    }
+
+    .faq-question::after {
+      content: '+';
+      font-size: 24px;
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+
+    .faq-item.active .faq-question::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+    }
+
+    .faq-answer p {
+      padding: 0 24px 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ============================================
+       FINAL CTA
+       ============================================ */
+    .final-cta {
+      padding: 80px 24px;
+      background: var(--dark-bg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(232, 160, 32, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .final-cta h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 40px);
+      color: #FFFFFF;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .final-cta p {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 32px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .final-cta .cta-button {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--ink);
+      padding: 16px 40px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      transition: all 0.2s;
+      margin-bottom: 16px;
+    }
+
+    .final-cta .cta-button:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .final-cta .meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      background: #0F0F1A;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .footer p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .footer a {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .footer a:hover {
+      color: var(--accent);
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 768px) {
+      .navbar-links {
+        display: none;
+      }
+
+      .hero-stats {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .problem-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bonus-bar {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* ============================================
+       SCROLL ANCHOR OFFSET
+       ============================================ */
+    [id] {
+      scroll-margin-top: 80px;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="navbar-brand">Night Owl Series</div>
+    <div class="navbar-links">
+      <a href="#problem">The Problem</a>
+      <a href="#features">What's Inside</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#pricing" class="navbar-cta">Get Started</a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <span class="hero-tag">Digital Product</span>
+    <h1>Morning Routine Design for Night Owls</h1>
+    <p class="hero-subtitle">Stop forcing yourself into morning person routines that contradict your biology. Learn to design a morning routine that works with your chronotype — and makes the most of your biological prime time.</p>
+    <a href="#pricing" class="hero-cta">Get the Complete Guide</a>
+    <p class="hero-note">Instant digital download. No physical product shipped.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">35+</div>
+        <div class="lbl">Pages</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">12</div>
+        <div class="lbl">Strategies</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">30</div>
+        <div class="lbl">Day Plan</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM SECTION -->
+  <section class="problem" id="problem">
+    <div class="container">
+      <span class="section-label">The Problem</span>
+      <h2 class="section-title">You've Tried Everything. Still Feeling Behind.</h2>
+      <p class="section-subtitle">The productivity world is obsessed with morning routines — but almost all of that advice was written by and for morning people.</p>
+
+      <div class="problem-grid">
+        <div class="problem-card">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E53935" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            The 5 AM Wake-Up Trap
+          </h4>
+          <p>Every time you force yourself out of bed early, you feel like you're swimming upstream. That's because you are — your biology isn't designed for it.</p>
+        </div>
+        <div class="problem-card">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E53935" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            Morning Meeting Misery
+          </h4>
+          <p>You know you're capable of brilliant work, but asking your brain to perform at 9 AM is like starting a car in winter — it takes forever to warm up.</p>
+        </div>
+        <div class="problem-card">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E53935" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            Productivity Guilt
+          </h4>
+          <p>You read about "highly successful people" who wake at dawn, and you feel like you're doing something wrong. You're not. You just have a different clock.</p>
+        </div>
+        <div class="problem-card">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E53935" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            The Comparison Game
+          </h4>
+          <p>Your morning-oriented colleagues seem so... together. Meanwhile, you're just getting into gear while they're wrapping up their most productive hours.</p>
+        </div>
+      </div>
+
+      <p style="text-align: center; margin-top: 48px; font-size: 18px; color: var(--ink); font-weight: 500;">There's a better way: work with your biology, not against it.</p>
+    </div>
+  </section>
+
+  <!-- WHAT'S INSIDE SECTION -->
+  <section class="whats-inside" id="features">
+    <div class="container">
+      <span class="section-label">What's Inside</span>
+      <h2 class="section-title">Everything You Need to Optimize Your Morning</h2>
+      <p class="section-subtitle">A complete system for building a morning routine that matches your night owl biology.</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          </div>
+          <h4>The Science of Chronotypes</h4>
+          <p>Understand why night owls exist, how your circadian rhythm works, and why "just waking up earlier" doesn't work.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h4>Find Your Prime Time</h4>
+          <p>Step-by-step methods for identifying your actual biological peak performance window — not what productivity blogs assume.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <h4>Four-Phase Framework</h4>
+          <p>A customizable structure: Awakening, Preparation, Ramp-Up, and Prime Time — all aligned with your natural rhythm.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 8v4l3 3"/></svg>
+          </div>
+          <h4>30-Day Transformation Plan</h4>
+          <p>A structured implementation guide with weekly milestones, daily checklists, and built-in accountability.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <h4>Environmental Optimization</h4>
+          <p>Strategic light management, workspace setup, and environmental changes that support your natural rhythm.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h4>Social & Professional Strategies</h4>
+          <p>How to request schedule flexibility, set boundaries with colleagues, and communicate your chronotype needs.</p>
+        </div>
+      </div>
+
+      <div class="bonus-bar">
+        <span class="badge">Premium Bonus</span>
+        <p>Includes Chronotype Assessment Quiz, 30-Day Transformation Tracker, and 21 Professional Email Templates</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING SECTION -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <span class="section-label">Simple Pricing</span>
+      <h2 class="section-title" style="text-align: center;">Choose Your Path to Transformation</h2>
+      <p class="section-subtitle" style="text-align: center; margin: 0 auto 48px;">One-time payment. Lifetime access. No subscriptions.</p>
+
+      <div class="pricing-grid">
+        <!-- STARTER TIER -->
+        <div class="pricing-card">
+          <div class="pricing-tier">Starter</div>
+          <h3>Essential Package</h3>
+          <p class="desc">Perfect for self-starters who want the core guide</p>
+          <div class="pricing-amount">
+            <span class="currency">$</span>
+            <span class="price">19</span>
+          </div>
+          <ul class="pricing-features">
+            <li>Morning Routine Design Guide (35+ pages)</li>
+            <li>Quick Start Checklist (5-page condensed version)</li>
+            <li>Complete PDF format for digital or print</li>
+            <li>Lifetime access to all future updates</li>
+          </ul>
+          <a href="#" class="pricing-cta">Get Starter Package</a>
+        </div>
+
+        <!-- PREMIUM TIER -->
+        <div class="pricing-card featured">
+          <div class="pricing-tier">Premium</div>
+          <h3>Complete Transformation</h3>
+          <p class="desc">Everything you need for full implementation</p>
+          <div class="pricing-amount">
+            <span class="currency">$</span>
+            <span class="price">49</span>
+          </div>
+          <ul class="pricing-features">
+            <li>Everything in Starter Package</li>
+            <li><strong>Chronotype Assessment Quiz</strong> (discover your profile)</li>
+            <li><strong>30-Day Transformation Tracker</strong> (daily tracking)</li>
+            <li><strong>21 Professional Email Templates</strong> (ready-to-use)</li>
+            <li>Priority support for implementation questions</li>
+            <li>Exclusive bonus content (future releases)</li>
+          </ul>
+          <a href="#" class="pricing-cta">Get Premium Package</a>
+        </div>
+      </div>
+
+      <p class="pricing-note">One-time payment. Instant digital delivery. Money-back guarantee for 30 days.</p>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <span class="section-label">Questions?</span>
+      <h2 class="section-title" style="text-align: center;">Frequently Asked Questions</h2>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">I'm a extreme night owl — will this still work for me?</button>
+          <div class="faq-answer">
+            <p>Absolutely. This guide is specifically designed for night owls at all points on the spectrum. Whether you naturally wake at 8 AM or 11 AM, you'll learn to identify your prime time and build a routine that works with your biology. The chronotype assessment quiz will help you understand exactly where you fall.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Do I need to wake up earlier?</button>
+          <div class="faq-answer">
+            <p>No — and that's the point. This isn't about forcing yourself to become a morning person. It's about designing a routine that respects your biological reality. Your "morning routine" might start at 10 AM or noon. That's fine. What matters is that you're working with your rhythm, not against it.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How long does it take to see results?</button>
+          <div class="faq-answer">
+            <p>Most people notice improvements within the first week: better energy during their natural peak, reduced morning struggle, and clearer understanding of their productivity patterns. Significant transformation typically occurs over the 30-day implementation period covered in the guide.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What format are the documents?</button>
+          <div class="faq-answer">
+            <p>All documents are delivered as high-quality PDFs optimized for both screen viewing and printing. You'll receive them as a downloadable ZIP file immediately after purchase.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">I already bought the main guide — can I upgrade?</button>
+          <div class="faq-answer">
+            <p>Yes! If you purchase the Starter package and later decide you want the premium bonus materials, simply purchase the Premium package. There's no penalty for upgrading — you just pay the difference for the additional content.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What's your refund policy?</button>
+          <div class="faq-answer">
+            <p>We offer a 30-day money-back guarantee. If you're not satisfied with the product for any reason, contact us within 30 days of purchase for a full refund. No questions asked.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <h2>Your Biology Isn't a Bug — It's a Feature</h2>
+    <p>Night owls have unique strengths: creativity that peaks when the world is quiet, problem-solving abilities that emerge in the afternoon, and stamina for evening deep work. This guide helps you leverage all of it.</p>
+    <a href="#pricing" class="cta-button">Start Your Transformation</a>
+    <p class="meta">Instant delivery. 30-day money-back guarantee.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>2026 Night Owl Series. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+  </footer>
+
+  <!-- FAQ ACCORDION SCRIPT -->
+  <script>
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const faqItem = button.parentElement;
+        const wasActive = faqItem.classList.contains('active');
+
+        // Close all other items
+        document.querySelectorAll('.faq-item').forEach(item => {
+          item.classList.remove('active');
+        });
+
+        // Toggle current item
+        if (!wasActive) {
+          faqItem.classList.add('active');
+        }
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

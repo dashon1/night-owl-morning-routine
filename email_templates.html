@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>21 Email Templates for Night Owls - Professional Communication</title>
+  <style>
+    :root {
+      --accent: #E53935;
+      --accent-light: #EF9A9A;
+      --ink: #1A1A2E;
+      --muted: #6B6B7B;
+      --rule: #D4D4DC;
+      --paper: #FAFAFA;
+      --email-bg: #FFF5F5;
+    }
+
+    @page { size: A4 portrait; margin: 14mm 12mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--paper);
+      margin: 0;
+      padding: 0;
+    }
+
+    @media screen {
+      html { background: #d0d0d0; }
+      body { margin: 0; padding: 20px 0; }
+      body > section {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto 20px;
+        background: #fff;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+    }
+
+    .page {
+      page-break-after: always;
+      padding: 20mm 20mm 15mm 20mm;
+      min-height: 268mm;
+    }
+
+    .page:last-child { page-break-after: auto; }
+
+    .cover {
+      height: 268mm;
+      background: linear-gradient(135deg, #1A1A2E 0%, #4A2020 50%, #1A1A2E 100%);
+      color: #F0EDE6;
+      padding: 35mm 25mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -30mm;
+      right: -20mm;
+      width: 180mm;
+      height: 180mm;
+      background: radial-gradient(circle, rgba(229,57,53,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .cover-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 4px 12px;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .cover h1 {
+      font-size: 32pt;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0;
+      color: #FFFFFF;
+    }
+
+    .cover .subtitle {
+      font-size: 13pt;
+      line-height: 1.5;
+      color: var(--accent-light);
+      margin-top: 15mm;
+    }
+
+    .cover-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .meta-stats {
+      display: flex;
+      gap: 25mm;
+    }
+
+    .meta-stat { text-align: center; }
+    .meta-stat .num { font-size: 28pt; font-weight: 700; color: var(--accent); }
+    .meta-stat .lbl { font-size: 7pt; text-transform: uppercase; letter-spacing: 1px; color: rgba(240,237,230,0.7); margin-top: 2mm; }
+
+    .section-header { margin-bottom: 8mm; }
+    .section-num { display: block; font-size: 7pt; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 3mm; }
+    h2 { font-size: 20pt; font-weight: 700; color: var(--ink); margin: 0 0 3mm 0; }
+    .section-line { height: 2px; background: var(--accent); margin-bottom: 8mm; width: 40mm; }
+
+    .lead { font-size: 11pt; color: var(--muted); line-height: 1.5; margin-bottom: 8mm; }
+
+    .template-card {
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      margin: 6mm 0;
+      page-break-inside: avoid;
+      overflow: hidden;
+    }
+
+    .template-header {
+      background: var(--email-bg);
+      padding: 5mm 8mm;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .template-header .num {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      width: 6mm;
+      height: 6mm;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 6mm;
+      font-size: 8pt;
+      font-weight: 700;
+      margin-right: 3mm;
+    }
+
+    .template-header h4 {
+      display: inline;
+      font-size: 11pt;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .template-header .use-case {
+      font-size: 8pt;
+      color: var(--muted);
+      margin: 2mm 0 0 9mm;
+    }
+
+    .template-body {
+      padding: 6mm 8mm;
+    }
+
+    .template-body .label {
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 2mm;
+    }
+
+    .template-content {
+      background: #F9F9F9;
+      border-left: 3px solid var(--accent);
+      padding: 5mm 6mm;
+      font-size: 9pt;
+      line-height: 1.6;
+    }
+
+    .template-content .placeholder {
+      background: #FFF3CD;
+      padding: 0 2px;
+      font-style: italic;
+    }
+
+    .template-content p {
+      margin: 0 0 3mm 0;
+    }
+
+    .template-content p:last-child { margin-bottom: 0; }
+
+    .category-header {
+      background: var(--email-bg);
+      padding: 5mm 8mm;
+      margin: 8mm 0 5mm 0;
+      border-radius: 4px;
+    }
+
+    .category-header h3 {
+      color: var(--accent);
+      margin: 0;
+      font-size: 13pt;
+    }
+
+    .category-header p {
+      font-size: 9pt;
+      color: var(--muted);
+      margin: 2mm 0 0 0;
+    }
+
+    .tips {
+      background: #FFF8E1;
+      border-left: 4px solid #FFC107;
+      padding: 6mm 8mm;
+      margin: 8mm 0;
+    }
+
+    .tips .label {
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #F57C00;
+      display: block;
+      margin-bottom: 3mm;
+    }
+
+    .tips ul {
+      margin: 0;
+      padding-left: 5mm;
+      font-size: 9pt;
+    }
+
+    .tips li { margin-bottom: 2mm; }
+
+    .final-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 268mm;
+      padding: 20mm;
+    }
+
+    .final-page h2 { font-size: 22pt; font-weight: 700; color: var(--ink); margin-bottom: 6mm; }
+    .final-page p { font-size: 11pt; color: var(--muted); max-width: 130mm; margin-bottom: 10mm; }
+
+    .index-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+      margin: 8mm 0;
+    }
+
+    .index-table th {
+      background: var(--ink);
+      color: #fff;
+      padding: 4mm;
+      text-align: left;
+    }
+
+    .index-table td {
+      padding: 3mm 4mm;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .index-table tr:nth-child(even) { background: #f8f8fa; }
+  </style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<section class="cover">
+  <span class="cover-tag">Premium Bonus Resource</span>
+  <h1>21 Email Templates for Night Owls</h1>
+  <p class="subtitle">Ready-to-use professional communication templates for requesting flexibility, setting boundaries, and explaining your chronotype to colleagues and employers.</p>
+  <div class="cover-meta">
+    <div class="meta-stats">
+      <div class="meta-stat">
+        <div class="num">21</div>
+        <div class="lbl">Templates</div>
+      </div>
+      <div class="meta-stat">
+        <div class="num">4</div>
+        <div class="lbl">Categories</div>
+      </div>
+    </div>
+    <div class="meta-stat">
+      <div class="lbl" style="color: rgba(240,237,230,0.6);">Night Owl Series</div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Introduction</span>
+    <h2>How to Use These Templates</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">These 21 templates cover the most common professional communication challenges night owls face. Each template is customizable and ready to use—just fill in the placeholders with your specific details.</p>
+
+  <h3>Template Categories</h3>
+  <table class="index-table">
+    <thead>
+      <tr>
+        <th style="width: 20mm;">Category</th>
+        <th>Templates</th>
+        <th style="width: 50mm;">When to Use</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Workplace Flexibility</strong></td>
+        <td>Templates 1-6</td>
+        <td>Requesting schedule adjustments</td>
+      </tr>
+      <tr>
+        <td><strong>Boundary Setting</strong></td>
+        <td>Templates 7-12</td>
+        <td>Protecting your routine</td>
+      </tr>
+      <tr>
+        <td><strong>Chronotype Communication</strong></td>
+        <td>Templates 13-17</td>
+        <td>Explaining your needs</td>
+      </tr>
+      <tr>
+        <td><strong>Follow-Up Messages</strong></td>
+        <td>Templates 18-21</td>
+        <td>After initial conversations</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tips">
+    <span class="label">Customization Tips</span>
+    <ul>
+      <li><strong>Personalize the opening:</strong> Reference something specific about your conversation or relationship</li>
+      <li><strong>Adapt to your company culture:</strong> Formal companies need more formal language</li>
+      <li><strong>Be specific about times:</strong> Always provide concrete alternative windows</li>
+      <li><strong>Keep it brief:</strong> Busy managers appreciate concise messages</li>
+      <li><strong>Follow up in person:</strong> These templates work best alongside face-to-face conversations</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CATEGORY 1: WORKPLACE FLEXIBILITY -->
+<section class="page">
+  <div class="category-header">
+    <h3>Category 1: Workplace Flexibility Requests</h3>
+    <p>For requesting schedule adjustments, flexible hours, or core-time arrangements</p>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">1</span>
+      <h4>Initial Flexibility Request</h4>
+      <p class="use-case">Use when: First time requesting schedule flexibility from your manager</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Request for Flexible Working Hours</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi <span class="placeholder">[Manager Name]</span>,</p>
+        <p>I'd like to discuss the possibility of a flexible working schedule. I'm most productive from <span class="placeholder">[time range, e.g., 11 AM - 7 PM]</span>, and I'm proposing core hours of <span class="placeholder">[your proposed core hours, e.g., 1 PM - 5 PM]</span> to ensure I'm available for collaboration while protecting my focused work time.</p>
+        <p>I believe this adjustment would actually improve my output, as I could contribute my best work during my peak productivity hours while maintaining full coverage during necessary meeting windows.</p>
+        <p>Would you be open to a brief conversation to discuss this proposal?</p>
+        <p>Best regards,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">2</span>
+      <h4>Remote Work Request for Prime Time</h4>
+      <p class="use-case">Use when: You want to work from home during your peak hours</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Request: Remote Work During Core Hours</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi <span class="placeholder">[Manager Name]</span>,</p>
+        <p>I'd like to propose working remotely from <span class="placeholder">[time, e.g., 12 PM - 5 PM]</span> on days when I don't have scheduled meetings. This would allow me to maximize my focused work time during my most productive hours.</p>
+        <p>I've been tracking my productivity patterns, and I do my best cognitive work during this window. Working from home during these hours would help me deliver higher-quality output.</p>
+        <p>I'm happy to discuss how this would work in practice. I remain fully available via Slack/email throughout the traditional workday.</p>
+        <p>Thanks,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">3</span>
+      <h4>Core Hours Proposal</h4>
+      <p class="use-case">Use when: Proposing specific overlap hours for meetings</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Proposed Core Hours for Meetings</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi <span class="placeholder">[Manager Name]</span>,</p>
+        <p>Following up on our discussion about my work schedule, I wanted to put together a concrete proposal.</p>
+        <p><strong>Proposed arrangement:</strong></p>
+        <p>- My working hours: <span class="placeholder">[e.g., 11 AM - 8 PM]</span><br/>- Core overlap hours: <span class="placeholder">[e.g., 2 PM - 6 PM]</span><br/>- Availability for meetings: Within core overlap hours</p>
+        <p>This ensures I can participate in necessary collaboration while having protected hours for deep work outside core times.</p>
+        <p>I'd appreciate your feedback on this proposal.</p>
+        <p>Best,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MORE FLEXIBILITY -->
+<section class="page">
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">4</span>
+      <h4>Compressed Work Week Proposal</h4>
+      <p class="use-case">Use when: Proposing 4 longer days instead of 5 standard days</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Request: Flexible Schedule - Compressed Week</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi <span class="placeholder">[Manager Name]</span>,</p>
+        <p>I wanted to explore a compressed work week arrangement. I'm proposing:</p>
+        <p>- Working <span class="placeholder">[e.g., Monday - Thursday]</span>, <span class="placeholder">[e.g., 10 AM - 8 PM]</span><br/>- Taking <span class="placeholder">[e.g., Friday]</span> off</p>
+        <p>This would give me longer focused work periods on my productive days while maintaining the same total hours. I'd be available for urgent matters on my off day if needed.</p>
+        <p>Would you consider a trial period to evaluate this arrangement?</p>
+        <p>Thanks,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">5</span>
+      <h4>Meeting Time Change Request</h4>
+      <p class="use-case">Use when: Asking to reschedule recurring early meetings</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Request: Meeting Time Adjustment</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi <span class="placeholder">[Organizer Name]</span>,</p>
+        <p>I'd like to discuss the <span class="placeholder">[meeting name]</span> time. My schedule makes early morning meetings challenging for me to attend at peak cognitive function.</p>
+        <p>Could we move this to <span class="placeholder">[proposed time, e.g., 2 PM or later]</span>? I'd still be able to join at the current time if absolutely necessary, but later would work better for me.</p>
+        <p>Let me know what alternatives might work for the group.</p>
+        <p>Thanks,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">6</span>
+      <h4>Async Work Request</h4>
+      <p class="use-case">Use when: Requesting to shift to asynchronous communication</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Request: Shift to Async Communication for My Work Block</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi <span class="placeholder">[Manager Name]</span>,</p>
+        <p>I wanted to propose a shift to async-first communication for my work block from <span class="placeholder">[time range]</span>.</p>
+        <p>Instead of real-time messages during this period, I'd communicate via:</p>
+        <p>- Documented decisions in Notion/Slack<br/>- End-of-day summary emails<br/>- Scheduled check-ins at times that work for both of us</p>
+        <p>This would help me protect my focused work time while maintaining full transparency with the team.</p>
+        <p>Interested in trying this approach?</p>
+        <p>Best,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY 2: BOUNDARY SETTING -->
+<section class="page">
+  <div class="category-header">
+    <h3>Category 2: Boundary Setting</h3>
+    <p>For protecting your routine and managing expectations around your availability</p>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">7</span>
+      <h4>Declining Early Meeting</h4>
+      <p class="use-case">Use when: Politely declining a meeting scheduled too early</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Re: <span class="placeholder">[Meeting Topic]</span> - Unable to Attend at That Time</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi <span class="placeholder">[Organizer Name]</span>,</p>
+        <p>Thanks for including me in the <span class="placeholder">[meeting name]</span>. Unfortunately, <span class="placeholder">[8 AM/9 AM]</span> is outside my most productive hours, so I'll need to pass on this one.</p>
+        <p>Would it be possible to reschedule to <span class="placeholder">[time that works, e.g., 2 PM or later]</span>? I'm happy to join if someone can catch me up afterward, or I can review notes if that's easier.</p>
+        <p>Sorry for any inconvenience,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">8</span>
+      <h4>Protecting Prime Time</h4>
+      <p class="use-case">Use when: Declining non-urgent requests during your peak hours</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Request: Chat Later Today</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi <span class="placeholder">[Name]</span>,</p>
+        <p>I'd love to help with this, but I've got a focused work block from <span class="placeholder">[time range]</span> that I need to protect.</p>
+        <p>Can we connect at <span class="placeholder">[another time]</span>? Happy to give this my full attention then.</p>
+        <p>Thanks,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">9</span>
+      <h4>Out of Office Auto-Reply</h4>
+      <p class="use-case">Use when: Setting expectations about your working hours</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Auto-reply Setting</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>I'm currently checking emails at scheduled times and may have delayed responses outside my working hours of <span class="placeholder">[e.g., 11 AM - 8 PM]</span>.</p>
+        <p>For urgent matters, please reach out via <span class="placeholder">[Slack/phone/alternative]</span>.</p>
+        <p>Thanks for understanding!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">10</span>
+      <h4>Weekend Availability Notice</h4>
+      <p class="use-case">Use when: Clarifying your weekend work pattern</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Weekend Work Pattern - Heads Up</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi team,</p>
+        <p>I wanted to give everyone a heads-up about my working schedule. I typically do my best work in the late morning through evening, so my "weekend" work often happens in the <span class="placeholder">[afternoon/evening]</span> hours when others are offline.</p>
+        <p>This means:</p>
+        <p>- I'm less available Saturday/Sunday mornings<br/>- I'm often working Sunday evening<br/>- I'll respond to urgent messages when I see them</p>
+        <p>This is just my productivity pattern—not a complaint about workload. Just wanted to set expectations!</p>
+        <p>Best,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MORE BOUNDARIES AND CHRONOTYPE -->
+<section class="page">
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">11</span>
+      <h4>Late Response Explanation</h4>
+      <p class="use-case">Use when: Explaining why you respond later than colleagues expect</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Quick note on response times</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi <span class="placeholder">[Name]</span>,</p>
+        <p>Just a note on my response timing: I process and respond to messages at specific times during my day rather than continuously. If something is urgent, flag it as such and I'll prioritize.</p>
+        <p>I'll have a proper response to your message by <span class="placeholder">[time/day]</span>.</p>
+        <p>Thanks for your patience,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">12</span>
+      <h4>Calendar Boundary Message</h4>
+      <p class="use-case">Use when: Adding context to calendar invites with your blocked times</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Note on Calendar Block</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>I've blocked <span class="placeholder">[time, e.g., 11 AM - 3 PM daily]</span> on my calendar for focused work. This isn't an absence—I'll be working but on deep work that requires uninterrupted concentration.</p>
+        <p>If something needs my immediate attention during this window, please reach out via <span class="placeholder">[preferred method]</span>.</p>
+        <p>For non-urgent matters, I'll respond during my next available window.</p>
+        <p>Thanks for understanding!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="category-header">
+    <h3>Category 3: Chronotype Communication</h3>
+    <p>For explaining your sleep patterns and biology to colleagues and employers</p>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">13</span>
+      <h4>Explaining Delayed Sleep Phase</h4>
+      <p class="use-case">Use when: Helping colleagues understand your sleep condition</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Quick explanation of my work schedule</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi <span class="placeholder">[Name]</span>,</p>
+        <p>You've probably noticed my schedule is different from most people here. I have something called Delayed Sleep Phase Syndrome—essentially, my body's internal clock runs about <span class="placeholder">[X hours]</span> later than average.</p>
+        <p>This isn't a preference or a habit—it's a documented biological condition affecting roughly 15% of people. My brain doesn't produce alertness hormones at the same times as morning-oriented people.</p>
+        <p>I'm sharing this because I want you to know: I'm not being difficult or unresponsive. I'm just working with my biology instead of against it.</p>
+        <p>Happy to chat more about this if you're curious,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MORE CHRONOTYPE COMMUNICATION -->
+<section class="page">
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">14</span>
+      <h4>The Science-Based Explanation</h4>
+      <p class="use-case">Use when: Sharing scientific context for medical accommodations</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Background on circadian rhythm differences</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi <span class="placeholder">[Name]</span>,</p>
+        <p>Following up on our conversation about my work schedule—I wanted to share some context about why this matters to me.</p>
+        <p>Chronotype (sleep-wake timing preference) is largely genetic and tied to variations in the PER3 and CLOCK genes. For people with delayed sleep phase, their circadian rhythm runs 1-4 hours later than average. This isn't something we can change through willpower any more than height or eye color.</p>
+        <p>Research from institutions like Stanford's Sleep Medicine Center shows that working against your chronotype leads to:</p>
+        <p>- Reduced cognitive performance<br/>- Increased health risks<br/>- Lower job satisfaction</p>
+        <p>I'm not asking for special treatment—just a schedule that lets me work during my biological "day."</p>
+        <p>Let me know if you'd like to discuss this further.</p>
+        <p>Best,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">15</span>
+      <h4>Workplace Accommodations Request</h4>
+      <p class="use-case">Use when: Formally requesting accommodations under disability protections</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Request for Workplace Accommodation</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Dear <span class="placeholder">[HR/Manager Name]</span>,</p>
+        <p>I'm writing to formally request a workplace accommodation related to my circadian rhythm disorder (Delayed Sleep Phase Syndrome/DSPS).</p>
+        <p><strong>Requested accommodation:</strong><br/><span class="placeholder">[Specific schedule you're requesting]</span></p>
+        <p><strong>Why this is needed:</strong><br/>DSPS is a neurological condition where my circadian rhythm is delayed, causing extreme difficulty with early morning alertness and cognitive function. Forcing early schedules leads to chronic sleep deprivation, reduced cognitive performance, and health complications.</p>
+        <p><strong>How this benefits the organization:</strong><br/>Research consistently shows that matching work schedules to chronotype improves productivity, reduces errors, and increases job satisfaction—all of which benefit the organization.</p>
+        <p>I'm happy to provide documentation from my healthcare provider if needed.</p>
+        <p>Please let me know the process for this request.</p>
+        <p>Sincerely,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">16</span>
+      <h4>Manager Education Email</h4>
+      <p class="use-case">Use when: Helping your manager understand chronotype differences</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Article: Why Work Schedules Should Match Biology</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi <span class="placeholder">[Manager Name]</span>,</p>
+        <p>You'd mentioned wanting to understand more about why my schedule request is important. I found this article from Harvard Business Review that explains the science behind chronotype differences—thought you might find it interesting.</p>
+        <p><span class="placeholder">[Link to relevant article if available, or omit]</span></p>
+        <p>The key takeaway: approximately 30% of the workforce identifies as night owls, but most office environments are designed for morning people. Companies that accommodate chronotype diversity see measurable productivity improvements.</p>
+        <p>I'm not asking to work less—just at different times when my brain is actually capable of its best work.</p>
+        <p>Let me know if you'd like to discuss this further.</p>
+        <p>Best,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">17</span>
+      <h4>Team Introduction</h4>
+      <p class="use-case">Use when: Introducing yourself to a new team with schedule context</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Quick intro + heads up on my schedule</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi everyone,</p>
+        <p>Excited to be joining <span class="placeholder">[team/project]</span>! A quick heads-up on my working style:</p>
+        <p>I'm most productive in the afternoon/evening hours, so you might see me online when others are offline and vice versa. This isn't a coverage issue—I'm committed to being available for necessary collaboration.</p>
+        <p>If you need me urgently, Slack is best. For non-urgent things, I'll respond within a few hours.</p>
+        <p>Looking forward to working with you all!</p>
+        <p>Best,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY 4: FOLLOW-UP -->
+<section class="page">
+  <div class="category-header">
+    <h3>Category 4: Follow-Up Messages</h3>
+    <p>For following up after initial conversations about your schedule</p>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">18</span>
+      <h4>After Positive Meeting Follow-Up</h4>
+      <p class="use-case">Use when: Following up after a successful flexibility discussion</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Summary of Our Discussion - Flexible Schedule</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi <span class="placeholder">[Manager Name]</span>,</p>
+        <p>Thanks for taking the time to discuss my schedule proposal. As we discussed, here's the agreed arrangement:</p>
+        <p><span class="placeholder">[Summarize the agreed terms]</span></p>
+        <p>I'll implement this starting <span class="placeholder">[date]</span>. To evaluate success, let's check in after <span class="placeholder">[time period, e.g., 30 days]</span> to review how it's working.</p>
+        <p>I appreciate your openness to finding a solution that works for both of us.</p>
+        <p>Best,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">19</span>
+      <h4>Trial Period Confirmation</h4>
+      <p class="use-case">Use when: Confirming terms of a schedule trial</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Flexible Schedule Trial - Terms</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi <span class="placeholder">[Manager Name]</span>,</p>
+        <p>Confirming the terms of our trial arrangement:</p>
+        <p><strong>Duration:</strong> <span class="placeholder">[X weeks]</span><br/><strong>My working hours:</strong> <span class="placeholder">[hours]</span><br/><strong>Core overlap:</strong> <span class="placeholder">[hours]</span><br/><strong>Evaluation date:</strong> <span class="placeholder">[date]</span></p>
+        <p><strong>Success metrics (as discussed):</strong><br/><span class="placeholder">[List any agreed metrics]</span></p>
+        <p>I'll track these and we can review at the evaluation point. Thanks for giving this a try.</p>
+        <p>Best,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">20</span>
+      <h4>Schedule Change Due to Circumstances</h4>
+      <p class="use-case">Use when: Temporarily adjusting your schedule due to circumstances</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Schedule Update: <span class="placeholder">[Reason]</span></p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi team,</p>
+        <p>Due to <span class="placeholder">[reason, e.g., a project deadline/a family commitment/health reasons]</span>, I'll be adjusting my schedule temporarily from <span class="placeholder">[start date]</span> to <span class="placeholder">[end date]</span>.</p>
+        <p>During this period, I'll be working <span class="placeholder">[adjusted hours]</span>. I'll still be available for <span class="placeholder">[what's covered]</span> but may have delayed responses on <span class="placeholder">[what's not covered]</span>.</p>
+        <p>I'll return to my normal schedule after <span class="placeholder">[date]</span>. Thanks for your flexibility.</p>
+        <p>Best,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <div class="template-header">
+      <span class="num">21</span>
+      <h4>Thank You After Accommodation</h4>
+      <p class="use-case">Use when: Expressing gratitude after receiving schedule accommodation</p>
+    </div>
+    <div class="template-body">
+      <div class="label">Subject:</div>
+      <div class="template-content">
+        <p>Thank you - Schedule Accommodation</p>
+      </div>
+      <div class="label" style="margin-top: 4mm;">Body:</div>
+      <div class="template-content">
+        <p>Hi <span class="placeholder">[Manager/HR Name]</span>,</p>
+        <p>I wanted to take a moment to thank you for working with me on the schedule accommodation. Having my working hours align with my natural productivity patterns has made a significant difference.</p>
+        <p>I've noticed improvements in <span class="placeholder">[specific metrics if applicable, e.g., output quality, error rates, meeting engagement]</span>, and I wanted you to know that your flexibility is having a real impact.</p>
+        <p>I'm committed to making this arrangement work for the team, and I'll continue to communicate proactively about coverage and availability.</p>
+        <p>Thanks again,<br/><span class="placeholder">[Your Name]</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL PAGE -->
+<section class="page final-page">
+  <h2>Put These Templates to Work</h2>
+  <p>Remember: requesting accommodations isn't weakness—it's smart self-management. The right workplace will work with your biology. Use these templates to find that workplace or create one.</p>
+  <p style="margin-top: 10mm; font-size: 9pt; color: var(--muted);">Customize each template with your specific details</p>
+  <p style="font-size: 8pt; color: var(--muted); margin-top: 3mm;">Part of the Night Owl Morning Routine Series</p>
+</section>
+
+</body>
+</html>

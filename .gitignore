@@ -1,0 +1,19 @@
+# PDF files - generated from HTML
+*.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Preview files
+sales_preview.pdf

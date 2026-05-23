@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chronotype Assessment Quiz - Discover Your Sleep Profile</title>
+  <style>
+    :root {
+      --accent: #7B68EE;
+      --accent-light: #B8A9FF;
+      --ink: #1A1A2E;
+      --muted: #6B6B7B;
+      --rule: #D4D4DC;
+      --paper: #FAFAFA;
+      --quiz-bg: #F8F5FF;
+    }
+
+    @page { size: A4 portrait; margin: 14mm 12mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--paper);
+      margin: 0;
+      padding: 0;
+    }
+
+    @media screen {
+      html { background: #d0d0d0; }
+      body { margin: 0; padding: 20px 0; }
+      body > section {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto 20px;
+        background: #fff;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+    }
+
+    .page {
+      page-break-after: always;
+      padding: 20mm 20mm 15mm 20mm;
+      min-height: 268mm;
+    }
+
+    .page:last-child { page-break-after: auto; }
+
+    .cover {
+      height: 268mm;
+      background: linear-gradient(135deg, #1A1A2E 0%, #2D2D44 50%, #3D3D5C 100%);
+      color: #F0EDE6;
+      padding: 35mm 25mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -30mm;
+      right: -20mm;
+      width: 180mm;
+      height: 180mm;
+      background: radial-gradient(circle, rgba(123,104,238,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .cover-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 4px 12px;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .cover h1 {
+      font-size: 32pt;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0;
+      color: #FFFFFF;
+    }
+
+    .cover .subtitle {
+      font-size: 13pt;
+      line-height: 1.5;
+      color: var(--accent-light);
+      margin-top: 15mm;
+    }
+
+    .cover-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .meta-stats {
+      display: flex;
+      gap: 25mm;
+    }
+
+    .meta-stat { text-align: center; }
+    .meta-stat .num { font-size: 28pt; font-weight: 700; color: var(--accent); }
+    .meta-stat .lbl { font-size: 7pt; text-transform: uppercase; letter-spacing: 1px; color: rgba(240,237,230,0.7); margin-top: 2mm; }
+
+    .section-header { margin-bottom: 8mm; }
+    .section-num { display: block; font-size: 7pt; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 3mm; }
+    h2 { font-size: 20pt; font-weight: 700; color: var(--ink); margin: 0 0 3mm 0; }
+    .section-line { height: 2px; background: var(--accent); margin-bottom: 8mm; width: 40mm; }
+
+    .lead { font-size: 11pt; color: var(--muted); line-height: 1.5; margin-bottom: 8mm; }
+
+    .quiz-intro {
+      background: var(--quiz-bg);
+      border-radius: 4px;
+      padding: 8mm;
+      margin: 6mm 0;
+      border-left: 4px solid var(--accent);
+    }
+
+    .quiz-intro h3 { color: var(--accent); margin-top: 0; }
+
+    .question {
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 8mm;
+      margin: 6mm 0;
+      page-break-inside: avoid;
+    }
+
+    .question-num {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      width: 8mm;
+      height: 8mm;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 8mm;
+      font-size: 9pt;
+      font-weight: 700;
+      margin-right: 4mm;
+    }
+
+    .question h4 {
+      font-size: 11pt;
+      font-weight: 600;
+      margin: 0 0 5mm 0;
+      display: inline;
+    }
+
+    .options {
+      list-style: none;
+      padding: 0;
+      margin: 5mm 0 0 12mm;
+    }
+
+    .options li {
+      padding: 3mm 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 10pt;
+    }
+
+    .options li:last-child { border-bottom: none; }
+
+    .score-guide {
+      background: var(--quiz-bg);
+      border-radius: 4px;
+      padding: 8mm;
+      margin: 6mm 0;
+    }
+
+    .score-guide h3 { color: var(--accent); margin-top: 0; }
+
+    table.scoring {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+      margin-top: 5mm;
+    }
+
+    table.scoring th {
+      background: var(--ink);
+      color: #fff;
+      padding: 4mm;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    table.scoring td {
+      padding: 4mm;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    table.scoring tr:nth-child(even) { background: #f8f8fa; }
+
+    .result-card {
+      background: linear-gradient(135deg, var(--accent) 0%, #5B4ACE 100%);
+      color: white;
+      border-radius: 4px;
+      padding: 10mm;
+      margin: 8mm 0;
+      page-break-inside: avoid;
+    }
+
+    .result-card h3 { color: white; margin-top: 0; font-size: 14pt; }
+    .result-card .score { font-size: 36pt; font-weight: 700; margin: 5mm 0; }
+    .result-card p { opacity: 0.95; margin: 0; }
+
+    .profile-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 3mm 6mm;
+      border-radius: 3px;
+      font-size: 9pt;
+      font-weight: 600;
+      margin-top: 5mm;
+    }
+
+    .insight {
+      background: #FFF8E1;
+      border-left: 4px solid #E8A020;
+      padding: 6mm 8mm;
+      margin: 6mm 0;
+    }
+
+    .insight .label {
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #E8A020;
+      display: block;
+      margin-bottom: 3mm;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 6mm 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 4mm;
+      padding: 3mm 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .checkbox {
+      width: 5mm;
+      height: 5mm;
+      border: 1.5px solid var(--accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+      margin-top: 1mm;
+    }
+
+    .checklist li .text { flex: 1; }
+    .checklist li strong { display: block; margin-bottom: 1mm; }
+    .checklist li span { font-size: 9pt; color: var(--muted); }
+
+    .action-box {
+      background: var(--quiz-bg);
+      border: 2px solid var(--accent);
+      border-radius: 4px;
+      padding: 8mm;
+      margin: 8mm 0;
+    }
+
+    .action-box h3 { color: var(--accent); margin-top: 0; }
+
+    .final-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 268mm;
+      padding: 20mm;
+    }
+
+    .final-page h2 { font-size: 22pt; font-weight: 700; color: var(--ink); margin-bottom: 6mm; }
+    .final-page p { font-size: 11pt; color: var(--muted); max-width: 130mm; margin-bottom: 10mm; }
+
+    .toc-link {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .two-col { column-count: 2; column-gap: 8mm; }
+  </style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<section class="cover">
+  <span class="cover-tag">Premium Bonus Resource</span>
+  <h1>Chronotype Assessment Quiz</h1>
+  <p class="subtitle">Discover Your Sleep Profile and Optimize Your Productivity Window. A science-backed quiz to identify your exact chronotype and personalized recommendations.</p>
+  <div class="cover-meta">
+    <div class="meta-stats">
+      <div class="meta-stat">
+        <div class="num">15</div>
+        <div class="lbl">Questions</div>
+      </div>
+      <div class="meta-stat">
+        <div class="num">5</div>
+        <div class="lbl">Profiles</div>
+      </div>
+    </div>
+    <div class="meta-stat">
+      <div class="lbl" style="color: rgba(240,237,230,0.6);">Night Owl Series</div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Introduction</span>
+    <h2>What Is Your Chronotype?</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">Your chronotype is your body's natural preference for sleep timing and peak alertness periods. This isn't a personality quirk—it's written in your DNA. Understanding your chronotype is the foundation for designing a routine that works with your biology, not against it.</p>
+
+  <div class="quiz-intro">
+    <h3>How This Quiz Works</h3>
+    <p>This assessment contains 15 questions covering four dimensions of your chronotype:</p>
+    <ul style="margin: 3mm 0 0 0; padding-left: 6mm;">
+      <li><strong>Sleep Patterns:</strong> When you naturally fall asleep and wake up</li>
+      <li><strong>Energy Fluctuations:</strong> How your alertness changes throughout the day</li>
+      <li><strong>Work Style Preferences:</strong> When you do your best cognitive work</li>
+      <li><strong>Lifestyle Patterns:</strong> How your social and work life align with your rhythm</li>
+    </ul>
+    <p style="margin-top: 5mm; margin-bottom: 0;"><strong>Scoring:</strong> Each answer corresponds to a score from 1-5. Total your points and match your profile at the end.</p>
+  </div>
+
+  <h3>Before You Begin</h3>
+  <p>For accurate results, answer based on your <strong>natural preferences</strong>, not your current obligations. Think about how you'd naturally function if you had complete schedule freedom.</p>
+
+  <div class="insight">
+    <span class="label">Important Note</span>
+    <p>There's no "good" or "bad" chronotype. Morning larks and night owls both have advantages—the key is understanding yours and designing your life accordingly. Be honest with your answers; this quiz is for you, not anyone else.</p>
+  </div>
+
+  <h3>Quiz Structure</h3>
+  <table class="scoring">
+    <thead>
+      <tr>
+        <th>Section</th>
+        <th>Questions</th>
+        <th>Focus Area</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Part 1</strong></td>
+        <td>Questions 1-4</td>
+        <td>Sleep Timing Preferences</td>
+      </tr>
+      <tr>
+        <td><strong>Part 2</strong></td>
+        <td>Questions 5-8</td>
+        <td>Energy Pattern Analysis</td>
+      </tr>
+      <tr>
+        <td><strong>Part 3</strong></td>
+        <td>Questions 9-11</td>
+        <td>Work Style Preferences</td>
+      </tr>
+      <tr>
+        <td><strong>Part 4</strong></td>
+        <td>Questions 12-15</td>
+        <td>Lifestyle Integration</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PART 1: SLEEP PATTERNS -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Part 1</span>
+    <h2>Sleep Timing Preferences</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">Questions 1-4 focus on your natural sleep-wake patterns. Answer based on what happens when you have no obligations—no alarms, no early meetings, no social pressure.</p>
+
+  <div class="question">
+    <span class="question-num">1</span>
+    <h4>When do you naturally fall asleep on free days (no obligations)?</h4>
+    <ul class="options">
+      <li>A) Before 9:00 PM</li>
+      <li>B) Between 9:00 PM and 10:00 PM</li>
+      <li>C) Between 10:00 PM and 11:30 PM</li>
+      <li>D) Between 11:30 PM and 1:00 AM</li>
+      <li>E) After 1:00 AM</li>
+    </ul>
+  </div>
+
+  <div class="question">
+    <span class="question-num">2</span>
+    <h4>When do you naturally wake up without an alarm on free days?</h4>
+    <ul class="options">
+      <li>A) Between 5:00 AM and 6:00 AM</li>
+      <li>B) Between 6:00 AM and 7:00 AM</li>
+      <li>C) Between 7:00 AM and 8:30 AM</li>
+      <li>D) Between 8:30 AM and 10:00 AM</li>
+      <li>E) After 10:00 AM</li>
+    </ul>
+  </div>
+
+  <div class="question">
+    <span class="question-num">3</span>
+    <h4>How many hours of sleep do you need to feel fully rested?</h4>
+    <ul class="options">
+      <li>A) 5-6 hours (I'm a short sleeper)</li>
+      <li>B) 7 hours</li>
+      <li>C) 7-8 hours</li>
+      <li>D) 8-9 hours</li>
+      <li>E) 9+ hours (I need lots of sleep)</li>
+    </ul>
+  </div>
+
+  <div class="question">
+    <span class="question-num">4</span>
+    <h4>What happens when you sleep according to your natural timing for a week?</h4>
+    <ul class="options">
+      <li>A) I naturally wake very early and feel alert immediately</li>
+      <li>B) I wake early but need 30-60 minutes to feel alert</li>
+      <li>C) I wake at a moderate time and feel alert within an hour</li>
+      <li>D) I wake later and take time to reach full alertness</li>
+      <li>E) I sleep late and feel best in the afternoon/evening</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PART 2: ENERGY PATTERNS -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Part 2</span>
+    <h2>Energy Pattern Analysis</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">Questions 5-8 explore when you feel most alert and when you experience energy dips throughout the day.</p>
+
+  <div class="question">
+    <span class="question-num">5</span>
+    <h4>When is your peak alertness period? (Your best thinking, highest creativity)</h4>
+    <ul class="options">
+      <li>A) Early morning (5:00 AM - 9:00 AM)</li>
+      <li>B) Late morning (9:00 AM - 12:00 PM)</li>
+      <li>C) Early afternoon (12:00 PM - 3:00 PM)</li>
+      <li>D) Late afternoon (3:00 PM - 7:00 PM)</li>
+      <li>E) Evening/Night (7:00 PM - midnight)</li>
+    </ul>
+  </div>
+
+  <div class="question">
+    <span class="question-num">6</span>
+    <h4>How do you feel in the first 1-2 hours after waking?</h4>
+    <ul class="options">
+      <li>A) Immediately alert and ready to tackle anything</li>
+      <li>B) Alert within 30 minutes of waking</li>
+      <li>C) Gradually warming up, slow start</li>
+      <li>D) Need 1-2 hours to feel fully functional</li>
+      <li>E) Significant grogginess, cognitive fog</li>
+    </ul>
+  </div>
+
+  <div class="question">
+    <span class="question-num">7</span>
+    <h4>What describes your afternoon energy pattern best?</h4>
+    <ul class="options">
+      <li>A) Steady energy throughout, minimal afternoon dip</li>
+      <li>B) Slight dip after lunch, recovers quickly</li>
+      <li>C) Noticeable dip, but can push through</li>
+      <li>D) Major energy crash around 2-3 PM</li>
+      <li>E) Low energy all afternoon, but evening picks up</li>
+    </ul>
+  </div>
+
+  <div class="question">
+    <span class="question-num">8</span>
+    <h4>What time of day do you prefer for demanding creative or analytical work?</h4>
+    <ul class="options">
+      <li>A) Early morning, as soon as I'm up</li>
+      <li>B) Mid-morning, after I've had coffee</li>
+      <li>C) Midday to early afternoon</li>
+      <li>D) Late afternoon to evening</li>
+      <li>E) Late night, when it's quiet</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PART 3: WORK STYLE -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Part 3</span>
+    <h2>Work Style Preferences</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">Questions 9-11 examine your ideal work conditions and how you perform under different circumstances.</p>
+
+  <div class="question">
+    <span class="question-num">9</span>
+    <h4>If you could set your own work schedule, what hours would you choose?</h4>
+    <ul class="options">
+      <li>A) 6:00 AM - 2:00 PM</li>
+      <li>B) 8:00 AM - 4:00 PM</li>
+      <li>C) 10:00 AM - 6:00 PM</li>
+      <li>D) 12:00 PM - 8:00 PM</li>
+      <li>E) 2:00 PM - 10:00 PM or later</li>
+    </ul>
+  </div>
+
+  <div class="question">
+    <span class="question-num">10</span>
+    <h4>How do you perform during early morning meetings (7-9 AM)?</h4>
+    <ul class="options">
+      <li>A) At my best—I thrive in the morning</li>
+      <li>B) Good, but I need coffee first</li>
+      <li>C) Functional but not optimal</li>
+      <li>D) Struggling, reduced cognitive function</li>
+      <li>E) Very difficult—I perform poorly</li>
+    </ul>
+  </div>
+
+  <div class="question">
+    <span class="question-num">11</span>
+    <h4>What describes your ideal work environment timing?</h4>
+    <ul class="options">
+      <li>A) Quiet morning hours when no one else is around</li>
+      <li>B) Normal business hours, midday productivity</li>
+      <li>C) Flexible hours with afternoon focus time</li>
+      <li>D) Evening work when distractions are minimal</li>
+      <li>E) Night shift or very flexible remote work</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PART 4: LIFESTYLE -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Part 4</span>
+    <h2>Lifestyle Integration</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">Questions 12-15 explore how your chronotype affects your social life, habits, and daily functioning.</p>
+
+  <div class="question">
+    <span class="question-num">12</span>
+    <h4>Social gatherings that start at 9 PM—you:</h4>
+    <ul class="options">
+      <li>A) Hope to be home by 10 PM</li>
+      <li>B) Enjoy them but get tired around 11 PM</li>
+      <li>C) Are just getting started</li>
+      <li>D) Are at your peak social energy</li>
+      <li>E) Feel like that's too early</li>
+    </ul>
+  </div>
+
+  <div class="question">
+    <span class="question-num">13</span>
+    <h4>How do you feel about early morning exercise (6-8 AM)?</h4>
+    <ul class="options">
+      <li>A) Love it—best time to work out</li>
+      <li>B) Okay if I have to, but prefer later</li>
+      <li>C) It's a struggle, but doable</li>
+      <li>D) Very difficult, low energy</li>
+      <li>E) I physically cannot do it</li>
+    </ul>
+  </div>
+
+  <div class="question">
+    <span class="question-num">14</span>
+    <h4>When you travel to a different timezone, which direction is harder?</h4>
+    <ul class="options">
+      <li>A) Flying east (losing hours, waking earlier)</li>
+      <li>B) Flying west (gaining hours, staying up later)</li>
+      <li>C) Equally difficult both ways</li>
+    </ul>
+  </div>
+
+  <div class="question">
+    <span class="question-num">15</span>
+    <h4>How do you describe yourself to people?</h4>
+    <ul class="options">
+      <li>A) "I'm a morning person"</li>
+      <li>B) "I'm somewhat of a morning person"</li>
+      <li>C) "I'm flexible either way"</li>
+      <li>D) "I'm somewhat of a night owl"</li>
+      <li>E) "I'm definitely a night owl"</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SCORING GUIDE -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Scoring</span>
+    <h2>Calculate Your Chronotype Score</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">Total your points from all 15 questions. Each letter corresponds to a point value: A=1, B=2, C=3, D=4, E=5.</p>
+
+  <div class="quiz-intro">
+    <h3>Quick Score Calculator</h3>
+    <p><strong>Question 1:</strong> ___ + <strong>Question 2:</strong> ___ + <strong>Question 3:</strong> ___ + <strong>Question 4:</strong> ___</p>
+    <p><strong>Question 5:</strong> ___ + <strong>Question 6:</strong> ___ + <strong>Question 7:</strong> ___ + <strong>Question 8:</strong> ___</p>
+    <p><strong>Question 9:</strong> ___ + <strong>Question 10:</strong> ___ + <strong>Question 11:</strong> ___</p>
+    <p><strong>Question 12:</strong> ___ + <strong>Question 13:</strong> ___ + <strong>Question 14:</strong> ___ + <strong>Question 15:</strong> ___</p>
+    <p style="font-size: 14pt; font-weight: 700; margin-top: 5mm;"><strong>TOTAL SCORE:</strong> ___ / 75</p>
+  </div>
+
+  <h3>Score Interpretation</h3>
+  <table class="scoring">
+    <thead>
+      <tr>
+        <th>Score Range</th>
+        <th>Chronotype</th>
+        <th>Profile Name</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background: #fff3e0;">
+        <td><strong>15-25</strong></td>
+        <td>Strong Morning Lark</td>
+        <td>Early Bird</td>
+      </tr>
+      <tr>
+        <td><strong>26-35</strong></td>
+        <td>Moderate Morning</td>
+        <td>Third Bird</td>
+      </tr>
+      <tr>
+        <td><strong>36-45</strong></td>
+        <td>Intermediate</td>
+        <td>Intermediate</td>
+      </tr>
+      <tr>
+        <td><strong>46-55</strong></td>
+        <td>Moderate Evening</td>
+        <td>Night Owl</td>
+      </tr>
+      <tr style="background: #f3e5f5;">
+        <td><strong>56-75</strong></td>
+        <td>Strong Night Owl</td>
+        <td>Extreme Night Owl</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight">
+    <span class="label">Score Context</span>
+    <p>Most people score in the 36-45 range (intermediate). The "perfect" morning lark or extreme night owl is actually rare. Most night owls who struggle with standard schedules fall in the 46-55 range. Understanding where you fall helps you build appropriate expectations.</p>
+  </div>
+</section>
+
+<!-- PROFILES -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Your Profile</span>
+    <h2>Chronotype Profiles Explained</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <div class="result-card" style="background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);">
+    <h3>Early Bird (15-25 points)</h3>
+    <div class="score">Your natural rhythm is advanced</div>
+    <p>You're one of the ~15% of people who naturally wake early and feel most alert in the morning hours. Your circadian rhythm runs shorter than average, causing you to feel sleepy earlier in the evening.</p>
+    <p style="margin-top: 4mm;"><strong>Peak Time:</strong> 6:00 AM - 12:00 PM</p>
+    <div class="profile-badge">Morning Prime Time</div>
+  </div>
+
+  <div class="result-card">
+    <h3>Third Bird (26-35 points)</h3>
+    <div class="score">Your natural rhythm is slightly advanced</div>
+    <p>You're on the morning side of center. You wake reasonably early and feel most productive in the late morning. You're adaptable but prefer earlier schedules when given the choice.</p>
+    <p style="margin-top: 4mm;"><strong>Peak Time:</strong> 10:00 AM - 2:00 PM</p>
+    <div class="profile-badge">Mid-Morning Prime Time</div>
+  </div>
+
+  <div class="result-card" style="background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);">
+    <h3>Intermediate (36-45 points)</h3>
+    <div class="score">Your natural rhythm is balanced</div>
+    <p>You're in the majority—you can adapt to morning or evening schedules reasonably well. Your flexibility is an asset, though you likely have a slight preference for one end or the other.</p>
+    <p style="margin-top: 4mm;"><strong>Peak Time:</strong> 11:00 AM - 4:00 PM</p>
+    <div class="profile-badge">Flexible Prime Time</div>
+  </div>
+</section>
+
+<!-- MORE PROFILES -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Your Profile (Continued)</span>
+    <h2>Night Owl Profiles</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <div class="result-card" style="background: linear-gradient(135deg, #7B68EE 0%, #5B4ACE 100%);">
+    <h3>Night Owl (46-55 points)</h3>
+    <div class="score">Your natural rhythm is delayed</div>
+    <p>You're among the ~30% of adults who identify as night owls. Your circadian rhythm runs longer than average, making early mornings a genuine struggle. Your brain is simply not designed for 9 AM peak performance.</p>
+    <p style="margin-top: 4mm;"><strong>Peak Time:</strong> 2:00 PM - 10:00 PM</p>
+    <div class="profile-badge">Afternoon/Evening Prime Time</div>
+  </div>
+
+  <div class="result-card" style="background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);">
+    <h3>Extreme Night Owl (56-75 points)</h3>
+    <div class="score">Your natural rhythm is severely delayed</div>
+    <p>You're at the far end of the night owl spectrum. Your circadian rhythm may run 2-4 hours later than average. Traditional schedules are particularly challenging for you—this guide is especially designed for people like you.</p>
+    <p style="margin-top: 4mm;"><strong>Peak Time:</strong> 4:00 PM - 1:00 AM</p>
+    <div class="profile-badge">Evening Prime Time</div>
+  </div>
+
+  <div class="quiz-intro">
+    <h3>What If My Score Doesn't Match How I Feel?</h3>
+    <p>If your calculated score doesn't feel right, consider that your current lifestyle may have influenced your answers. The quiz works best when you answer about your <em>natural</em> preferences, not your forced habits.</p>
+    <p style="margin-top: 4mm;">Also note: some people have "social jet lag"—their work schedule has pushed their natural rhythm out of alignment. Your score reflects your underlying chronotype, not your current dysfunction.</p>
+  </div>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Recommendations</span>
+    <h2>Personalized Next Steps</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <div class="two-col">
+    <div>
+      <h3 style="color: var(--accent);">If You're an Early Bird...</h3>
+      <p>Your challenge is usually maintaining morning productivity later in the day. Schedule your most demanding work in the morning and plan easier tasks for afternoon.</p>
+      <h3 style="color: var(--accent); margin-top: 6mm;">If You're an Intermediate...</h3>
+      <p>You have flexibility but don't use it as an excuse to be inconsistent. Choose a schedule and stick to it. Your adaptability is a strength—use it strategically.</p>
+    </div>
+    <div>
+      <h3 style="color: var(--accent);">If You're a Night Owl...</h3>
+      <p>This entire product is designed for you. Focus on identifying your prime time (usually 2-6 PM) and protecting that window fiercely. Optimize your morning transition rather than fighting it.</p>
+      <h3 style="color: var(--accent); margin-top: 6mm;">If You're an Extreme Night Owl...</h3>
+      <p>Consider whether remote work or asynchronous employment is possible for you. The evening hours are genuinely your best—design your entire career around that reality when possible.</p>
+    </div>
+  </div>
+
+  <div class="action-box">
+    <h3>Your Action Items</h3>
+    <ul class="checklist">
+      <div class="checkbox"></div>
+      <li>
+        <div class="text">
+          <strong>Document Your Score</strong>
+          <span>Write down your score and profile name for future reference.</span>
+        </div>
+      </li>
+      <div class="checkbox"></div>
+      <li>
+        <div class="text">
+          <strong>Review the Morning Routine Guide</strong>
+          <span>Use your profile to customize which strategies you implement first.</span>
+        </div>
+      </li>
+      <div class="checkbox"></div>
+      <li>
+        <div class="text">
+          <strong>Begin Energy Journaling</strong>
+          <span>Start tracking your energy levels every 2 hours for 14 days.</span>
+        </div>
+      </li>
+      <div class="checkbox"></div>
+      <li>
+        <div class="text">
+          <strong>Identify Your Prime Time</strong>
+          <span>After journaling, you'll know exactly when your peak occurs.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- FINAL PAGE -->
+<section class="page final-page">
+  <h2>You Now Know Your Chronotype</h2>
+  <p>Understanding your chronotype is the first step to stop fighting your biology and start working with it. Your score and profile give you a starting point for designing your ideal routine.</p>
+  <div style="background: var(--quiz-bg); border-radius: 4px; padding: 8mm; margin: 10mm 0; max-width: 140mm;">
+    <p style="font-size: 10pt; margin: 0;"><strong>Your Score:</strong> ___ / 75</p>
+    <p style="font-size: 10pt; margin: 3mm 0 0 0;"><strong>Your Profile:</strong> ___________</p>
+  </div>
+  <p style="margin-top: 10mm; font-size: 9pt; color: var(--muted);">Use this assessment alongside the Morning Routine Guide</p>
+  <p style="font-size: 8pt; color: var(--muted); margin-top: 3mm;">Part of the Night Owl Morning Routine Series</p>
+</section>
+
+</body>
+</html>

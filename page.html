@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning Routine Design for Night Owls - Optimizing Your Biological Prime Time</title>
+  <style>
+    /* ============================================
+       CSS CUSTOM PROPERTIES - DESIGN TOKENS
+       ============================================ */
+    :root {
+      /* Palette - Night Owl Theme: Deep indigo with warm amber accent */
+      --accent: #E8A020;
+      --accent-light: #F5C860;
+      --ink: #1A1A2E;
+      --muted: #6B6B7B;
+      --rule: #D4D4DC;
+      --hairline: #E8E8EC;
+      --paper: #FAFAFA;
+      --cover-bg: linear-gradient(135deg, #1A1A2E 0%, #2D2D44 50%, #1A1A2E 100%);
+      --callout-bg: #FDF8EF;
+
+      /* Typography Scale */
+      --display: 38pt;
+      --h1: 22pt;
+      --h2: 14pt;
+      --h3: 11.5pt;
+      --body: 10.5pt;
+      --caption: 8.5pt;
+      --meta: 8pt;
+
+      /* Spacing */
+      --leading: 1.55;
+      --content-width: 186mm;
+    }
+
+    /* ============================================
+       PAGE GEOMETRY - A4 PORTRAIT
+       ============================================ */
+    @page {
+      size: A4 portrait;
+      margin: 14mm 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      font-size: var(--body);
+      line-height: var(--leading);
+      color: var(--ink);
+      background: var(--paper);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ============================================
+       SCREEN EMULATION - A4 SHEET STACK
+       ============================================ */
+    @media screen {
+      html { background: #d0d0d0; }
+      body { margin: 0; padding: 20px 0; }
+      body > section {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto 20px;
+        background: #fff;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+    }
+
+    /* ============================================
+       COVER PAGE - FULL BLEED HERO
+       ============================================ */
+    .cover {
+      height: 268mm;
+      background: var(--cover-bg);
+      color: #F0EDE6;
+      padding: 35mm 25mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -50mm;
+      right: -30mm;
+      width: 200mm;
+      height: 200mm;
+      background: radial-gradient(circle, rgba(232,160,32,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: 20mm;
+      left: -40mm;
+      width: 150mm;
+      height: 150mm;
+      background: radial-gradient(circle, rgba(232,160,32,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .cover-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--ink);
+      padding: 4px 12px;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .cover h1 {
+      font-size: 36pt;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0;
+      color: #FFFFFF;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover .subtitle {
+      font-size: 14pt;
+      line-height: 1.5;
+      color: var(--accent-light);
+      margin-top: 15mm;
+      max-width: 140mm;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .meta-stats {
+      display: flex;
+      gap: 25mm;
+    }
+
+    .meta-stat {
+      text-align: center;
+    }
+
+    .meta-stat .num {
+      font-size: 28pt;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .meta-stat .lbl {
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(240,237,230,0.7);
+      margin-top: 2mm;
+    }
+
+    .cover-info {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(240,237,230,0.6);
+      text-align: right;
+    }
+
+    /* ============================================
+       SECTION PAGES - PAGE BREAK PROTECTION
+       ============================================ */
+    .page {
+      page-break-after: always;
+      padding: 20mm 20mm 15mm 20mm;
+      min-height: 268mm;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* ============================================
+       TABLE OF CONTENTS
+       ============================================ */
+    .toc {
+      padding: 25mm 20mm;
+    }
+
+    .toc h2 {
+      font-size: 18pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8mm;
+      padding-bottom: 4mm;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 5mm 0;
+      border-bottom: 1px solid var(--hairline);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 10pt;
+    }
+
+    .toc-row:hover {
+      color: var(--accent);
+    }
+
+    .toc-row .title {
+      flex: 1;
+    }
+
+    .toc-row .page-ref {
+      color: var(--muted);
+      font-size: 9pt;
+    }
+
+    /* ============================================
+       SECTION HEADERS
+       ============================================ */
+    .section-num {
+      display: block;
+      font-size: 7pt;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3mm;
+    }
+
+    .section-header h2 {
+      font-size: var(--h1);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 3mm 0;
+      line-height: 1.2;
+    }
+
+    .section-line {
+      height: 2px;
+      background: var(--accent);
+      margin-bottom: 8mm;
+      width: 40mm;
+    }
+
+    /* ============================================
+       TYPOGRAPHY
+       ============================================ */
+    h3 {
+      font-size: var(--h3);
+      font-weight: 600;
+      color: var(--ink);
+      margin: 8mm 0 4mm 0;
+    }
+
+    p {
+      margin: 0 0 5mm 0;
+    }
+
+    .lead {
+      font-size: 11pt;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 8mm;
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ============================================
+       KPI CARDS - 4 GRID LAYOUT
+       ============================================ */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5mm;
+      margin: 8mm 0;
+    }
+
+    .kpi {
+      padding: 6mm 8mm;
+      border-radius: 4px;
+      page-break-inside: avoid;
+    }
+
+    .kpi.blue {
+      background: #E3F2FD;
+      border-left: 3px solid #1565C0;
+    }
+
+    .kpi.green {
+      background: #E8F5E9;
+      border-left: 3px solid #2E7D32;
+    }
+
+    .kpi.amber {
+      background: #FFF8E1;
+      border-left: 3px solid #E8A020;
+    }
+
+    .kpi.purple {
+      background: #F3E5F5;
+      border-left: 3px solid #6A1B9A;
+    }
+
+    .kpi .label {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 2mm;
+    }
+
+    .kpi .value {
+      font-size: 18pt;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .kpi .desc {
+      font-size: 8pt;
+      color: var(--muted);
+      margin-top: 2mm;
+    }
+
+    /* ============================================
+       INSIGHT CALLOUTS
+       ============================================ */
+    .insight {
+      background: var(--callout-bg);
+      border-left: 4px solid var(--accent);
+      padding: 6mm 8mm;
+      margin: 6mm 0;
+      page-break-inside: avoid;
+    }
+
+    .insight .label {
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 3mm;
+    }
+
+    .insight p {
+      margin: 0;
+      font-size: 10pt;
+      line-height: 1.5;
+    }
+
+    /* ============================================
+       DATA TABLES
+       ============================================ */
+    table.data {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+      margin: 6mm 0;
+      page-break-inside: avoid;
+    }
+
+    table.data thead th {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 4mm 5mm;
+      text-align: left;
+      font-weight: 600;
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    table.data tbody tr:nth-child(even) {
+      background: #F8F8FA;
+    }
+
+    table.data tbody td {
+      padding: 4mm 5mm;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+
+    /* Status Pills */
+    .pill {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 7pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pill-best {
+      background: #f3e5f5;
+      color: #6a1b9a;
+    }
+
+    .pill-good {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .pill-ok {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .pill-warn {
+      background: #fff3e0;
+      color: #e65100;
+    }
+
+    /* ============================================
+       CHECKLISTS
+       ============================================ */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 6mm 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 4mm;
+      padding: 3mm 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .checkbox {
+      width: 5mm;
+      height: 5mm;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      flex-shrink: 0;
+      margin-top: 1mm;
+    }
+
+    .checklist li .text {
+      flex: 1;
+    }
+
+    .checklist li strong {
+      display: block;
+      margin-bottom: 1mm;
+    }
+
+    .checklist li span {
+      font-size: 9pt;
+      color: var(--muted);
+    }
+
+    /* ============================================
+       VERSUS COMPARISON
+       ============================================ */
+    .versus {
+      display: flex;
+      gap: 5mm;
+      margin: 8mm 0;
+      align-items: stretch;
+    }
+
+    .vs-card {
+      flex: 1;
+      padding: 8mm;
+      border-radius: 4px;
+      page-break-inside: avoid;
+    }
+
+    .vs-card.apple {
+      background: #F5F5F7;
+      border-top: 3px solid #1A1A2E;
+    }
+
+    .vs-card.standard {
+      background: #FFF8E1;
+      border-top: 3px solid var(--accent);
+    }
+
+    .vs-card .tag {
+      display: inline-block;
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3mm;
+    }
+
+    .vs-card h4 {
+      font-size: 11pt;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 4mm 0;
+    }
+
+    .vs-card ul {
+      margin: 0;
+      padding-left: 5mm;
+      font-size: 9pt;
+      color: var(--muted);
+    }
+
+    .vs-card ul li {
+      margin-bottom: 2mm;
+    }
+
+    .vs-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+    }
+
+    /* ============================================
+       CHART CARD
+       ============================================ */
+    .chart-card {
+      background: #FFFFFF;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 6mm 8mm;
+      margin: 6mm 0;
+      page-break-inside: avoid;
+    }
+
+    .chart-title {
+      font-size: 9pt;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 1mm;
+    }
+
+    .chart-sub {
+      font-size: 8pt;
+      color: var(--muted);
+      margin-bottom: 5mm;
+    }
+
+    .chart-wrap {
+      height: 60mm;
+      position: relative;
+    }
+
+    /* ============================================
+       CONCLUSION BLOCKS
+       ============================================ */
+    .conclusion {
+      background: var(--ink);
+      color: #F0EDE6;
+      padding: 8mm;
+      border-radius: 4px;
+      margin: 8mm 0;
+      page-break-inside: avoid;
+    }
+
+    .conclusion h3 {
+      color: var(--accent);
+      font-size: 12pt;
+      margin: 0 0 4mm 0;
+    }
+
+    .conclusion h3 .num {
+      color: rgba(232,160,32,0.5);
+      margin-right: 3mm;
+    }
+
+    .conclusion p {
+      margin: 0;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    /* ============================================
+       NUMBERED STEPS
+       ============================================ */
+    .steps {
+      counter-reset: step;
+    }
+
+    .step {
+      display: flex;
+      gap: 5mm;
+      margin-bottom: 6mm;
+      page-break-inside: avoid;
+    }
+
+    .step-num {
+      width: 10mm;
+      height: 10mm;
+      background: var(--accent);
+      color: var(--ink);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11pt;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-content {
+      flex: 1;
+      padding-top: 1mm;
+    }
+
+    .step-content h4 {
+      font-size: 11pt;
+      font-weight: 600;
+      margin: 0 0 2mm 0;
+    }
+
+    .step-content p {
+      margin: 0;
+      font-size: 9pt;
+      color: var(--muted);
+    }
+
+    /* ============================================
+       RUNNING HEADER / FOOTER
+       ============================================ */
+    .running-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7mm;
+      border-bottom: 0.5pt solid var(--rule);
+      font-size: 7pt;
+      color: var(--muted);
+      line-height: 7mm;
+      padding: 0 20mm;
+      background: var(--paper);
+    }
+
+    .running-header .left {
+      float: left;
+    }
+
+    .running-header .right {
+      float: right;
+    }
+
+    .running-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 8mm;
+      border-top: 0.5pt solid var(--rule);
+      font-size: 7pt;
+      color: var(--muted);
+      line-height: 8mm;
+      text-align: center;
+      background: var(--paper);
+    }
+
+    /* ============================================
+       AVOID BREAK CONTAINERS
+       ============================================ */
+    .avoid-break {
+      page-break-inside: avoid;
+    }
+
+    /* ============================================
+       SPECIAL SECTIONS
+       ============================================ */
+    .two-col {
+      column-count: 2;
+      column-gap: 8mm;
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, #1A1A2E 0%, #2D2D44 100%);
+      color: #F0EDE6;
+      padding: 10mm;
+      border-radius: 4px;
+      margin: 8mm 0;
+      page-break-inside: avoid;
+    }
+
+    .highlight-box h3 {
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    .highlight-box p {
+      opacity: 0.9;
+    }
+
+    /* ============================================
+       QUOTE BLOCKS
+       ============================================ */
+    blockquote {
+      border-left: 4px solid var(--accent);
+      padding: 4mm 8mm;
+      margin: 8mm 0;
+      background: var(--callout-bg);
+      font-style: italic;
+      page-break-inside: avoid;
+    }
+
+    blockquote cite {
+      display: block;
+      margin-top: 3mm;
+      font-size: 8pt;
+      font-style: normal;
+      color: var(--muted);
+    }
+
+    /* ============================================
+       FINAL SECTION
+       ============================================ */
+    .final-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 268mm;
+      padding: 20mm;
+    }
+
+    .final-page h2 {
+      font-size: 24pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6mm;
+    }
+
+    .final-page p {
+      font-size: 12pt;
+      color: var(--muted);
+      max-width: 120mm;
+      margin-bottom: 10mm;
+    }
+
+    .final-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--ink);
+      padding: 6mm 12mm;
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================
+     COVER PAGE
+     ============================================ -->
+<section class="cover">
+  <span class="cover-tag">Digital Product v1.0</span>
+  <h1>Morning Routine Design for Night Owls</h1>
+  <p class="subtitle">Optimizing Your Biological Prime Time — A science-backed guide to building an effective morning routine that works with your chronotype, not against it.</p>
+  <div class="cover-meta">
+    <div class="meta-stats">
+      <div class="meta-stat">
+        <div class="num">35+</div>
+        <div class="lbl">Pages</div>
+      </div>
+      <div class="meta-stat">
+        <div class="num">12</div>
+        <div class="lbl">Strategies</div>
+      </div>
+      <div class="meta-stat">
+        <div class="num">30</div>
+        <div class="lbl">Day Plan</div>
+      </div>
+    </div>
+    <div class="cover-info">Night Owl Series<br/>Product #001</div>
+  </div>
+</section>
+
+<!-- ============================================
+     TABLE OF CONTENTS
+     ============================================ -->
+<section class="page toc" id="toc">
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Table of Contents</h2>
+    <div class="toc-list">
+      <a class="toc-row" href="#sec-intro">
+        <span class="title">Introduction: Why Night Owls Need Different Routines</span>
+        <span class="page-ref">1</span>
+      </a>
+      <a class="toc-row" href="#sec-science">
+        <span class="title">Part 1: The Science of Chronotypes</span>
+        <span class="page-ref">2</span>
+      </a>
+      <a class="toc-row" href="#sec-prime-time">
+        <span class="title">Part 2: Finding Your Biological Prime Time</span>
+        <span class="page-ref">4</span>
+      </a>
+      <a class="toc-row" href="#sec-design">
+        <span class="title">Part 3: Designing Your Night Owl Morning Routine</span>
+        <span class="page-ref">6</span>
+      </a>
+      <a class="toc-row" href="#sec-environment">
+        <span class="title">Part 4: Environmental Optimization</span>
+        <span class="page-ref">10</span>
+      </a>
+      <a class="toc-row" href="#sec-social">
+        <span class="title">Part 5: Social and Professional Strategies</span>
+        <span class="page-ref">12</span>
+      </a>
+      <a class="toc-row" href="#sec-mistakes">
+        <span class="title">Part 6: Common Mistakes and How to Avoid Them</span>
+        <span class="page-ref">14</span>
+      </a>
+      <a class="toc-row" href="#sec-advanced">
+        <span class="title">Part 7: Advanced Techniques</span>
+        <span class="page-ref">16</span>
+      </a>
+      <a class="toc-row" href="#sec-implementation">
+        <span class="title">Implementation: Your 30-Day Plan</span>
+        <span class="page-ref">18</span>
+      </a>
+      <a class="toc-row" href="#sec-resources">
+        <span class="title">Resources and Next Steps</span>
+        <span class="page-ref">20</span>
+      </a>
+    </div>
+  </nav>
+</section>
+
+<!-- ============================================
+     INTRODUCTION
+     ============================================ -->
+<section class="page" id="sec-intro">
+  <div class="section-header">
+    <span class="section-num">Introduction</span>
+    <h2>Why Night Owls Need Different Routines</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">You've tried the 5 AM wake-up calls. You've read the productivity blogs about "winning your mornings." But every time you force yourself into an early-bird routine, something feels fundamentally wrong. That's not a character flaw—that's biology.</p>
+
+  <p>Night owls have been getting advice written by and for morning people for decades. "Rise and grind." "The early bird catches the worm." "Morning routines of highly successful people." The problem? These platitudes ignore a fundamental truth: <strong>not everyone has the same biological clock</strong>.</p>
+
+  <p>Your circadian rhythm isn't a habit you can easily change. It's a biological system that regulates when you feel alert, when you feel creative, and when you feel sleepy. For night owls, this system is shifted later—sometimes by hours. A night owl's "morning" might physiologically occur at noon.</p>
+
+  <div class="insight">
+    <span class="label">Key Insight</span>
+    <p>The average night owl's peak cognitive performance occurs 3-4 hours later than the average early bird. Trying to match a 5 AM productivity routine is like asking a left-handed person to use only their right hand all day—technically possible, but exhausting and suboptimal.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi amber">
+      <div class="label">Night Owls</div>
+      <div class="value">~30%</div>
+      <div class="desc">of adults identify as night owls</div>
+    </div>
+    <div class="kpi purple">
+      <div class="label">Productivity Gap</div>
+      <div class="value">3-4 hrs</div>
+      <div class="desc">peak time difference vs morning people</div>
+    </div>
+    <div class="kpi blue">
+      <div class="label">Circadian Shift</div>
+      <div class="value">1-6 hrs</div>
+      <div class="desc">genetic variation in sleep timing</div>
+    </div>
+    <div class="kpi green">
+      <div class="label">Recovery Time</div>
+      <div class="value">2-3 wks</div>
+      <div class="desc">needed to shift chronotype sustainably</div>
+    </div>
+  </div>
+
+  <h3>What This Guide Will Help You Achieve</h3>
+  <p>Instead of fighting your biology, this guide will teach you how to work <em>with</em> it. You'll learn to:</p>
+
+  <ul style="margin: 0 0 5mm 0; padding-left: 6mm;">
+    <li>Identify your personal biological prime time with precision</li>
+    <li>Design a morning routine that aligns with your energy patterns</li>
+    <li>Optimize your environment to support your natural rhythm</li>
+    <li>Communicate your needs effectively to colleagues and family</li>
+    <li>Build sustainable habits that don't require constant willpower</li>
+  </ul>
+
+  <div class="highlight-box">
+    <h3>The Night Owl Promise</h3>
+    <p>By the end of this guide and your 30-day implementation period, you'll have a personalized morning routine that leverages your natural energy peaks. No more dragging yourself through a schedule designed for someone else.</p>
+  </div>
+</section>
+
+<!-- ============================================
+     PART 1: THE SCIENCE OF CHRONOTYPES
+     ============================================ -->
+<section class="page" id="sec-science">
+  <div class="section-header">
+    <span class="section-num">Part 1</span>
+    <h2>The Science of Chronotypes</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <h3>Understanding Your Circadian Rhythm</h3>
+  <p>Your circadian rhythm is a roughly 24-hour internal clock that regulates sleep-wake cycles, hormone release, body temperature, and cognitive performance. This rhythm is controlled by the <strong>suprachiasmatic nucleus (SCN)</strong>, a group of about 20,000 neurons in the hypothalamus.</p>
+
+  <p>While the master clock runs on an approximately 24-hour cycle, the exact period varies between individuals. Research shows that circadian periods can range from <strong>23.5 to 24.5 hours</strong>—a difference that accumulates over days into dramatically different sleep-wake patterns.</p>
+
+  <h3>The Three Primary Chronotypes</h3>
+  <p>Chronotype refers to your natural preference for sleep timing and peak alertness periods. While the popular split is "early bird" vs "night owl," researchers identify more nuanced categories:</p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Chronotype</th>
+        <th>Sleep Window</th>
+        <th>Peak Alertness</th>
+        <th>Optimal Work Style</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold">Morning Lark</td>
+        <td>9:00 PM - 5:00 AM</td>
+        <td>6:00 AM - 12:00 PM</td>
+        <td><span class="pill pill-best">Morning Focus</span></td>
+      </tr>
+      <tr>
+        <td class="bold">Third Bird</td>
+        <td>11:00 PM - 7:00 AM</td>
+        <td>10:00 AM - 2:00 PM</td>
+        <td><span class="pill pill-ok">Mid-Morning Start</span></td>
+      </tr>
+      <tr>
+        <td class="bold">Night Owl</td>
+        <td>1:00 AM - 9:00 AM</td>
+        <td>2:00 PM - 10:00 PM</td>
+        <td><span class="pill pill-good">Afternoon/Evening Peak</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight">
+    <span class="label">Research Finding</span>
+    <p>A 2019 study published in <em>Nature Communications</em> analyzed the sleep patterns of over 700,000 individuals and found that chronotype is approximately 50% heritable. Your night owl tendencies aren't laziness—they're written in your DNA.</p>
+  </div>
+
+  <h3>Why "Just Waking Up Earlier" Doesn't Work</h3>
+
+  <div class="versus">
+    <div class="vs-card apple">
+      <span class="tag">The Myth</span>
+      <h4>Willpower-Based Change</h4>
+      <ul>
+        <li>Force yourself out of bed earlier</li>
+        <li>Use alarms until it "sticks"</li>
+        <li>Power through morning grogginess</li>
+        <li>Rely on discipline alone</li>
+      </ul>
+    </div>
+    <div class="vs-divider">VS</div>
+    <div class="vs-card standard">
+      <span class="tag">The Reality</span>
+      <h4>Biology-Based Optimization</h4>
+      <ul>
+        <li>Identify your actual biological prime time</li>
+        <li>Align routine timing to match peaks</li>
+        <li>Work with cortisol awakening response</li>
+        <li>Build environment to support transition</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>The problem with willpower-based approaches is that they treat a biological system as if it were a behavioral choice. Your circadian rhythm doesn't negotiate. The cortisol that makes morning people naturally alert in the early hours? Night owls produce that same cortisol <strong>3-4 hours later</strong>.</p>
+
+  <blockquote>
+    "The challenge for night owls is not that they lack discipline—it's that they're trying to function during their biological night. This is not a character issue; it's a mismatch between biology and schedule."
+    <cite>— Dr. Till Roenneberg, chronobiology researcher</cite>
+  </blockquote>
+</section>
+
+<!-- ============================================
+     PART 2: FINDING YOUR BIOLOGICAL PRIME TIME
+     ============================================ -->
+<section class="page" id="sec-prime-time">
+  <div class="section-header">
+    <span class="section-num">Part 2</span>
+    <h2>Finding Your Biological Prime Time</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">Your biological prime time is when your cognitive abilities peak naturally—the hours when you think most clearly, create most easily, and solve problems most effectively. For night owls, this often occurs hours after most "morning routine" advice assumes you should already be finished.</p>
+
+  <h3>Method 1: The Two-Week Energy Journal</h3>
+  <p>The most reliable method for finding your prime time requires no equipment—just honest self-observation over two weeks.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>Track Hourly Energy Levels</h4>
+        <p>Every 2 hours, rate your energy from 1-10. Do this for 14 consecutive days, including weekends. Be consistent about timing but allow natural variation.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>Note Activity Types</h4>
+        <p>Record what you were doing during each rating. Creative work, meetings, email, exercise? This context matters for identifying which tasks suit which times.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>Track Sleep Quantity and Quality</h4>
+        <p>Note when you went to bed, when you woke up, and how restorative sleep felt. Poor sleep masks your true prime time.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h4>Identify Patterns</h4>
+        <p>Look for consistent peaks across days. Your prime time will show up as a reliable high-energy window, typically 2-4 hours after your natural wake time.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Method 2: The Dim Light Melatonin Onset (DLMO) Observation</h3>
+  <p>If you feel sleepy soon after sunset, your melatonin onset is early, indicating a more morning-oriented chronotype. If you feel most energetic at 10 PM and don't feel sleepy until 2 AM, your DLMO is shifted later.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Figure 1: Hypothetical Energy Patterns by Chronotype</div>
+    <div class="chart-sub">Daily alertness curves showing peak timing variation</div>
+    <div class="chart-wrap">
+      <canvas id="energyChart"></canvas>
+    </div>
+  </div>
+
+  <h3>Method 3: The Weekend Experiment</h3>
+  <p>During a 2-week period when you have no obligations:</p>
+
+  <ul style="margin: 0 0 5mm 0; padding-left: 6mm;">
+    <li>Allow yourself to sleep and wake naturally (no alarms)</li>
+    <li>After 5-7 days, note your average sleep and wake times</li>
+    <li>Your biological prime time will be approximately 2-4 hours after your natural wake time</li>
+  </ul>
+
+  <div class="kpis">
+    <div class="kpi blue">
+      <div class="label">Natural Wake</div>
+      <div class="value">+2 hrs</div>
+      <div class="desc">after alarm wake = first prime window</div>
+    </div>
+    <div class="kpi green">
+      <div class="label">Peak Alertness</div>
+      <div class="value">+3-4 hrs</div>
+      <div class="desc">after natural wake = peak performance</div>
+    </div>
+  </div>
+
+  <div class="conclusion">
+    <h3><span class="num">01</span>Identifying Your Prime Time</h3>
+    <p>Your biological prime time is not when society tells you it should be—it's when your biology tells you it is. Use the 14-day tracking method to discover your actual peak performance window, then design your entire morning routine around that discovery.</p>
+  </div>
+</section>
+
+<!-- ============================================
+     PART 3: DESIGNING YOUR NIGHT OWL MORNING ROUTINE
+     ============================================ -->
+<section class="page" id="sec-design">
+  <div class="section-header">
+    <span class="section-num">Part 3</span>
+    <h2>Designing Your Night Owl Morning Routine</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">A night owl's "morning routine" doesn't mean waking at 5 AM. It means designing a structured transition period that supports your natural energy flow—from sleep to peak alertness. Here's how to build it.</p>
+
+  <h3>The Four-Phase Framework</h3>
+  <p>Rather than copying morning person routines, think in terms of phases that match your biology:</p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Phase</th>
+        <th>Duration</th>
+        <th>Purpose</th>
+        <th>Recommended Activities</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold">Phase 1: Awakening</td>
+        <td>30-60 min</td>
+        <td>Gentle transition from sleep</td>
+        <td>Light exposure, hydration, movement</td>
+      </tr>
+      <tr>
+        <td class="bold">Phase 2: Preparation</td>
+        <td>30-60 min</td>
+        <td>Physical and mental prep</td>
+        <td>Hygiene, nutrition, planning</td>
+      </tr>
+      <tr>
+        <td class="bold">Phase 3: Ramp-Up</td>
+        <td>60-90 min</td>
+        <td>Building toward prime time</td>
+        <td>Easy cognitive work, creative inspiration</td>
+      </tr>
+      <tr>
+        <td class="bold">Phase 4: Prime Time</td>
+        <td>2-4 hours</td>
+        <td>Peak performance window</td>
+        <td>Deep work, creative tasks, major decisions</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Phase 1: The Awakening Ritual (30-60 minutes)</h3>
+  <p>Night owls often struggle with the transition from sleep because their melatonin levels are still high when traditional morning people are already alert. Counter this with:</p>
+
+  <div class="checklist">
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Strategic Light Exposure</strong>
+        <span>Get bright light (outdoor daylight or 10,000+ lux light therapy) for 15-20 minutes within 30 minutes of waking. This signals your brain that it's "morning" and suppresses residual melatonin.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Immediate Hydration</strong>
+        <span>Drink 16-24 oz of water before caffeine. After 7-8 hours without water, you're mildly dehydrated—your brain fog partly stems from this.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Gentle Movement</strong>
+        <span>5-10 minutes of light stretching or walking. This increases heart rate and blood flow without triggering stress hormones that could disrupt your natural wind-down later.</span>
+      </div>
+    </li>
+  </div>
+
+  <h3>Phase 2: Preparation Ritual (30-60 minutes)</h3>
+  <p>This phase is about setting up your day and yourself for success:</p>
+
+  <ul style="margin: 0 0 5mm 0; padding-left: 6mm;">
+    <li><strong>Nutrition timing:</strong> Eat within 90 minutes of waking, prioritizing protein and healthy fats</li>
+    <li><strong>Caffeine windows:</strong> Have coffee/tea 90-120 minutes after waking, not immediately—this allows your natural cortisol to rise first</li>
+    <li><strong>Daily planning:</strong> Review your 3 MITs (Most Important Tasks) before checking messages</li>
+    <li><strong>Digital boundaries:</strong> No emails or social media until you've completed your first phase</li>
+  </ul>
+
+  <div class="insight">
+    <span class="label">Timing Insight</span>
+    <p>For a night owl who naturally wakes at 9 AM, the ideal "morning" structure might look like: Wake at 9, light exposure 9:00-9:20, breakfast 9:30, caffeine at 10:00, deep work starting 11:00. That's your "morning routine"—just shifted to match your biology.</p>
+  </div>
+</section>
+
+<section class="page" id="sec-design-2">
+  <div class="section-header">
+    <span class="section-num">Part 3 (Continued)</span>
+    <h2>Ramping Up and Prime Time Strategies</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <h3>Phase 3: The Ramp-Up Window (60-90 minutes)</h3>
+  <p>Between your awakening and your prime time, engage in activities that build momentum:</p>
+
+  <div class="two-col">
+    <p><strong>Creative Inspiration</strong><br/>Read, listen to podcasts, or consume content related to your work. This activates neural pathways without demanding output.</p>
+
+    <p><strong>Administrative Tasks</strong><br/>Handle emails, calendar management, and routine communications during this building phase.</p>
+
+    <p><strong>Collaborative Communication</strong><br/>Schedule calls and meetings during this window rather than your prime time—you want peak hours for your own work.</p>
+
+    <p><strong>Physical Warm-Up</strong><br/>If you exercise, save your intense workout for this window. Exercise in prime time can sometimes interfere with cognitive performance.</p>
+  </div>
+
+  <h3>Phase 4: Your Prime Time (2-4 hours)</h3>
+  <p>This is your most valuable window. Protect it fiercely:</p>
+
+  <div class="highlight-box">
+    <h3>Prime Time Rules</h3>
+    <p><strong>No meetings.</strong> Reserve your peak hours entirely for solo deep work. Meetings during prime time are the most common productivity killer for knowledge workers.</p>
+    <p><strong>No email.</strong> Email is reactive; your deep work is proactive. Check messages outside your prime time.</p>
+    <p><strong>Single focus.</strong> One project, one task. The cognitive resources available during prime time are too valuable for multitasking.</p>
+  </div>
+
+  <h3>Sample Night Owl Morning Routine Timeline</h3>
+  <p>Here's how this might look for a night owl with a 9:00 AM natural wake time who wants work hours of 10 AM - 6 PM:</p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Time</th>
+        <th>Activity</th>
+        <th>Phase</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>9:00 - 9:05</td>
+        <td>Wake, light exposure</td>
+        <td><span class="pill pill-ok">Awakening</span></td>
+        <td>Open blinds immediately</td>
+      </tr>
+      <tr>
+        <td>9:05 - 9:30</td>
+        <td>Hydrate, stretch, walk</td>
+        <td><span class="pill pill-ok">Awakening</span></td>
+        <td>15 min outdoor walk if possible</td>
+      </tr>
+      <tr>
+        <td>9:30 - 10:00</td>
+        <td>Breakfast, planning</td>
+        <td><span class="pill pill-good">Preparation</span></td>
+        <td>High protein, list MITs</td>
+      </tr>
+      <tr>
+        <td>10:00 - 10:30</td>
+        <td>Coffee, email check</td>
+        <td><span class="pill pill-good">Preparation</span></td>
+        <td>Single cup, review calendar</td>
+      </tr>
+      <tr>
+        <td>10:30 - 12:00</td>
+        <td>Creative work, reading</td>
+        <td><span class="pill pill-best">Ramp-Up</span></td>
+        <td>Easy cognitive tasks</td>
+      </tr>
+      <tr>
+        <td>12:00 - 4:00 PM</td>
+        <td>DEEP WORK BLOCK</td>
+        <td><span class="pill pill-best">Prime Time</span></td>
+        <td>Your most important work</td>
+      </tr>
+      <tr>
+        <td>4:00 - 6:00 PM</td>
+        <td>Meetings, admin, wind-down</td>
+        <td><span class="pill pill-ok">Wrap-Up</span></td>
+        <td>Collaborative only</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="kpis">
+    <div class="kpi amber">
+      <div class="label">Prime Time Start</div>
+      <div class="value">12:00 PM</div>
+      <div class="desc">your peak performance begins</div>
+    </div>
+    <div class="kpi green">
+      <div class="label">Deep Work Block</div>
+      <div class="value">4 hrs</div>
+      <div class="desc">protected focus time daily</div>
+    </div>
+    <div class="kpi purple">
+      <div class="label">Productive Days</div>
+      <div class="value">3-4x</div>
+      <div class="desc">more output vs forced early start</div>
+    </div>
+    <div class="kpi blue">
+      <div class="label">Energy Consistency</div>
+      <div class="value">+40%</div>
+      <div class="desc">improvement in sustained focus</div>
+    </div>
+  </div>
+
+  <div class="conclusion">
+    <h3><span class="num">02</span>Your Routine Is Unique</h3>
+    <p>There's no universal "correct" morning routine. The goal is to identify your natural energy patterns and build a structure that maximizes your performance during your biological prime time. This sample timeline is a starting point—adjust based on your actual chronotype and work requirements.</p>
+  </div>
+</section>
+
+<!-- ============================================
+     PART 4: ENVIRONMENTAL OPTIMIZATION
+     ============================================ -->
+<section class="page" id="sec-environment">
+  <div class="section-header">
+    <span class="section-num">Part 4</span>
+    <h2>Environmental Optimization</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">Your environment either supports or undermines your natural rhythm. For night owls, environmental optimization is not optional—it's essential for working with your biology instead of against it.</p>
+
+  <h3>Light: The Most Powerful Zeitgeber</h3>
+  <p>Zeitgebers are environmental signals that regulate your circadian rhythm. Light is by far the most powerful. For night owls, strategic light management is critical:</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Figure 2: Light Optimization Timeline</div>
+    <div class="chart-sub">Strategic light exposure throughout the day</div>
+    <div class="chart-wrap">
+      <canvas id="lightChart"></canvas>
+    </div>
+  </div>
+
+  <h3>Key Environmental Changes</h3>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Element</th>
+        <th>Morning (For Night Owls)</th>
+        <th>Evening (For Night Owls)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold">Light Exposure</td>
+        <td>Bright light immediately upon waking</td>
+        <td>Dim lights 2-3 hours before target sleep</td>
+      </tr>
+      <tr>
+        <td class="bold">Temperature</td>
+        <td>Cool room (65-68°F) for sleep, warmer workspace</td>
+        <td>Gradual cooling signals sleep readiness</td>
+      </tr>
+      <tr>
+        <td class="bold">Sound</td>
+        <td>Natural sounds or silence for awakening</td>
+        <td>White noise or silence, no startling sounds</td>
+      </tr>
+      <tr>
+        <td class="bold">Digital Devices</td>
+        <td>No blue light blocking in morning—use it</td>
+        <td>Blue light filtering starting at sunset</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight">
+    <span class="label">Light Therapy Note</span>
+    <p>A 10,000 lux light therapy lamp used for 20-30 minutes upon waking can shift your circadian phase earlier by approximately 30-60 minutes over 2-3 weeks. This isn't about waking up earlier—it's about signaling "morning" at your biological wake time.</p>
+  </div>
+
+  <h3>Your Workspace Setup</h3>
+  <p>Where and how you work matters enormously for night owl productivity:</p>
+
+  <div class="checklist">
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Morning Workspace Location</strong>
+        <span>Position your morning workspace near windows with natural light. If unavailable, use full-spectrum artificial lighting that mimics daylight.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Afternoon Light Reduction</strong>
+        <span>As afternoon turns to evening, dim your workspace lights. This helps maintain energy during your natural prime time without disrupting eventual sleep.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Separate Sleep and Work Spaces</strong>
+        <span>If possible, never work in your bedroom. Your brain needs to associate that space with sleep. Working from bed trains your brain to be alert there—exactly what you don't want.</span>
+      </div>
+    </li>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi amber">
+      <div class="label">Light Therapy</div>
+      <div class="value">30 min</div>
+      <div class="desc">upon waking for circadian alignment</div>
+    </div>
+    <div class="kpi purple">
+      <div class="label">Phase Shift</div>
+      <div class="value">30-60 min</div>
+      <div class="desc">possible in 2-3 weeks with consistency</div>
+    </div>
+  </div>
+
+  <div class="conclusion">
+    <h3><span class="num">03</span>Environment as Leverage</h3>
+    <p>You can't change your chronotype overnight—but you can use your environment as a lever to gently shift your timing and maximize your effectiveness within your natural rhythm. Every environmental optimization compounds over time.</p>
+  </div>
+</section>
+
+<!-- ============================================
+     PART 5: SOCIAL AND PROFESSIONAL STRATEGIES
+     ============================================ -->
+<section class="page" id="sec-social">
+  <div class="section-header">
+    <span class="section-num">Part 5</span>
+    <h2>Social and Professional Strategies</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">A perfect personal routine means nothing if your professional environment constantly undermines it. Night owls need specific strategies for navigating workplaces, relationships, and social expectations.</p>
+
+  <h3>Communicating Your Chronotype</h3>
+  <p>Most people don't understand chronotypes. Explaining yours requires framing it in terms others understand:</p>
+
+  <blockquote>
+    "I have a delayed sleep phase—my body's internal clock runs about 3 hours later than average. I'm most productive from noon to 8 PM, and I need to protect that window to do my best work."
+    <cite>— Recommended framing for workplace conversations</cite>
+  </blockquote>
+
+  <h3>The Flexibility Request Framework</h3>
+  <p>When requesting schedule flexibility, focus on outcomes, not preferences:</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>Lead with Value</h4>
+        <p>"I want to discuss how I can deliver my best work while accommodating my natural productivity patterns."</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>Propose Solutions</h4>
+        <p>"I'm proposing core hours of 11 AM to 3 PM, with flexibility before and after. This covers all meetings and collaborative work while protecting my focused work time."</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>Address Concerns</h4>
+        <p>"I understand this might require adjusting when I receive messages. I'll commit to checking email at 9 AM and 6 PM daily."</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h4>Suggest Trial Period</h4>
+        <p>"Would you be open to a 30-day trial? We can measure my output and adjust from there."</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Managing Social Expectations</h3>
+  <p>Friends and family often don't understand why you can't meet for early brunch or why you need to decline 8 AM calls:</p>
+
+  <ul style="margin: 0 0 5mm 0; padding-left: 6mm;">
+    <li><strong>Educate once:</strong> Explain your chronotype once, thoroughly. Then reference it without re-explaining.</li>
+    <li><strong>Offer alternatives:</strong> "I can't do 8 AM, but I'm happy to do noon coffee or 7 PM dinner."</li>
+    <li><strong>Protect your time:</strong> If someone repeatedly ignores your boundaries, it's a respect issue, not a scheduling issue.</li>
+    <li><strong>Show up when it matters:</strong> Be present and engaged for important events. This builds social capital for protecting regular boundaries.</li>
+  </ul>
+
+  <div class="highlight-box">
+    <h3>The 80/20 Social Rule</h3>
+    <p>Attend 80% of social events you're invited to, but on your schedule. This maintains relationships without sacrificing your routine. For the 20% you skip, a brief explanation ("early meeting" or "recharging") is sufficient.</p>
+  </div>
+
+  <h3>Remote Work Advantages</h3>
+  <p>If you have remote work flexibility, you're in a privileged position. Key strategies:</p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Strategy</th>
+        <th>Implementation</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold">Async-First Communication</td>
+        <td>Document decisions in writing; reduce real-time meeting needs</td>
+        <td><span class="pill pill-best">Flexible Timing</span></td>
+      </tr>
+      <tr>
+        <td class="bold">Timezone Leverage</td>
+        <td>If working with global teams, use your evening hours strategically</td>
+        <td><span class="pill pill-good">Career Advantage</span></td>
+      </tr>
+      <tr>
+        <td class="bold">Scheduled Overlap</td>
+        <td>Identify 2-4 hours of necessary overlap; protect the rest</td>
+        <td><span class="pill pill-ok">Balanced Schedule</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="conclusion">
+    <h3><span class="num">04</span>Negotiation Is a Skill</h3>
+    <p>Getting the schedule you need isn't about convincing others to accept laziness—it's about presenting your needs professionally, demonstrating value, and negotiating solutions that work for everyone. Like any skill, it improves with practice.</p>
+  </div>
+</section>
+
+<!-- ============================================
+     PART 6: COMMON MISTAKES
+     ============================================ -->
+<section class="page" id="sec-mistakes">
+  <div class="section-header">
+    <span class="section-num">Part 6</span>
+    <h2>Common Mistakes and How to Avoid Them</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">Night owls trying to optimize their routines make predictable errors. Learning from these mistakes will save you weeks of frustration.</p>
+
+  <h3>The "All or Nothing" Trap</h3>
+  <p>Many night owls adopt a routine enthusiastically, then abandon it after one off day. This is not a failure—it's a normal part of habit formation.</p>
+
+  <div class="versus">
+    <div class="vs-card apple">
+      <span class="tag">The Mistake</span>
+      <h4>Perfect Routine Mentality</h4>
+      <ul>
+        <li>"I missed my 9 AM start, so the day is ruined"</li>
+        <li>Strict adherence or guilt-driven compliance</li>
+        <li>One deviation = complete abandonment</li>
+        <li>Willpower-focused rather than systems-focused</li>
+      </ul>
+    </div>
+    <div class="vs-divider">VS</div>
+    <div class="vs-card standard">
+      <span class="tag">The Solution</span>
+      <h4>Flexible Systems Approach</h4>
+      <ul>
+        <li>"I started at 10 AM today, that's still progress"</li>
+        <li>Build in recovery days and variable start times</li>
+        <li>Focus on weekly averages, not daily perfection</li>
+        <li>Systems that forgive bad days</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Mistake #2: Ignoring Sleep Quality</h3>
+  <p>You can have a perfect morning routine and ruin it with poor sleep. Night owls often accept poor sleep as inevitable. It's not.</p>
+
+  <ul style="margin: 0 0 5mm 0; padding-left: 6mm;">
+    <li>Your sleep environment matters as much as your morning environment</li>
+    <li>Aim for 7-9 hours, but quality matters more than quantity</li>
+    <li>Maintain a consistent pre-sleep routine, even if your bedtime varies</li>
+    <li>Address sleep issues before they compound with routine failures</li>
+  </ul>
+
+  <h3>Mistake #3: Copy-Pasting Morning Person Advice</h3>
+  <p>The productivity industry is dominated by morning people giving advice to night owls. Not everything works:</p>
+
+  <div class="checklist">
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Exercise in the Morning</strong>
+        <span>For morning people, morning exercise enhances their day. For night owls, it can delay their natural sleep phase if done too late. Time it in your "afternoon."</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Cold Showers for Energy</strong>
+        <span>The shock of cold water provides alertness boost—but so does a warm shower, which won't signal "this is an emergency" to your system.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>"Eat a Frog" First Thing</strong>
+        <span>Eating your frog (doing your hardest task) works when you're alert. For night owls, your "frog" hours are in your afternoon prime time, not your morning ramp-up.</span>
+      </div>
+    </li>
+  </div>
+
+  <h3>Mistake #4: Not Protecting Prime Time</h3>
+  <p>The most common reason night owl routines fail professionally: people let others intrude on their peak hours.</p>
+
+  <div class="insight">
+    <span class="label">The Prime Time Protection Rule</span>
+    <p>If someone schedules a meeting during your prime time, respond with: "That time doesn't work for me. Here are times that do: [list your available windows]. If this is urgent, let's make it 15 minutes." This isn't rude—it's professional management of your most valuable resource.</p>
+  </div>
+
+  <h3>Mistake #5: Rapid Phase Shifting</h3>
+  <p>Some night owls try to become morning people by forcing themselves earlier each day. This is counterproductive:</p>
+
+  <ul style="margin: 0 0 5mm 0; padding-left: 6mm;">
+    <li>Your circadian rhythm shifts approximately 1 hour per day maximum</li>
+    <li>Attempting faster shifts causes "social jet lag"</li>
+    <li>You'll feel terrible and unlikely to maintain the change</li>
+    <li>Accept a 2-3 hour shift as significant progress</li>
+  </ul>
+
+  <div class="conclusion">
+    <h3><span class="num">05</span>Progress Over Perfection</h3>
+    <p>The goal isn't to become an early bird—it's to optimize your productivity within your natural rhythm. Every strategy that makes your routine slightly more effective compounds over time. Small, consistent improvements beat dramatic overnight transformations.</p>
+  </div>
+</section>
+
+<!-- ============================================
+     PART 7: ADVANCED TECHNIQUES
+     ============================================ -->
+<section class="page" id="sec-advanced">
+  <div class="section-header">
+    <span class="section-num">Part 7</span>
+    <h2>Advanced Techniques</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">Once you've mastered the fundamentals, these advanced techniques can provide incremental improvements that compound into significant productivity gains.</p>
+
+  <h3>Technique #1: Chronotype Cycling</h3>
+  <p>Some night owls benefit from intentional schedule shifts for specific purposes—a week of earlier days for a conference, for example.</p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Phase</th>
+        <th>Duration</th>
+        <th>Strategy</th>
+        <th>Goal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold">Wind-Down</td>
+        <td>3-5 days before</td>
+        <td>Shift bedtime 15 min earlier each night</td>
+        <td>Gentle phase transition</td>
+      </tr>
+      <tr>
+        <td class="bold">Adoption</td>
+        <td>Event duration</td>
+        <td>Maintain new schedule strictly</td>
+        <td>Consistency</td>
+      </tr>
+      <tr>
+        <td class="bold">Recovery</td>
+        <td>3-5 days after</td>
+        <td>Gradually return to natural timing</td>
+        <td>Preserve chronotype</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Technique #2: Caffeine Cycling</h3>
+  <p>Using caffeine strategically around your circadian rhythm:</p>
+
+  <ul style="margin: 0 0 5mm 0; padding-left: 6mm;">
+    <li><strong>Skip coffee for first 90 minutes</strong> after waking—this allows your natural cortisol to work</li>
+    <li><strong>Use caffeine during your ramp-up phase</strong> to extend your morning effectiveness</li>
+    <li><strong>Never consume caffeine within 6 hours of bedtime</strong>—it can shift your sleep phase later</li>
+    <li><strong>Consider caffeine cycling</strong> (2 weeks on, 2 weeks off) to maintain sensitivity</li>
+  </ul>
+
+  <h3>Technique #3: Strategic Napping</h3>
+  <p>Strategic napping during your biological afternoon (1-3 PM for most people) can extend your effective working hours:</p>
+
+  <div class="chart-card">
+    <div class="chart-title">Figure 3: The Post-Lunch Dip</div>
+    <div class="chart-sub">Natural alertness dip and napping opportunity</div>
+    <div class="chart-wrap">
+      <canvas id="napChart"></canvas>
+    </div>
+  </div>
+
+  <h3>Technique #4: Exercise Timing</h3>
+  <p>Exercise timing affects both your immediate productivity and your long-term circadian health:</p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Time</th>
+        <th>Type</th>
+        <th>Benefit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold">Morning</td>
+        <td>Light: yoga, walking</td>
+        <td> Gentle wake-up enhancement</td>
+      </tr>
+      <tr>
+        <td class="bold">Late Morning</td>
+        <td>Moderate: cardio, strength</td>
+        <td>Peak energy utilization</td>
+      </tr>
+      <tr>
+        <td class="bold">Early Afternoon</td>
+        <td>Light: walking, stretching</td>
+        <td>Combat post-lunch dip</td>
+      </tr>
+      <tr>
+        <td class="bold">Evening</td>
+        <td>Avoid intense exercise</td>
+        <td>Prevents sleep disruption</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Technique #5: Ultradian Rhythm Optimization</h3>
+  <p>Within your circadian rhythm, you have 90-120 minute ultradian cycles of alertness. Working with these:</p>
+
+  <ul style="margin: 0 0 5mm 0; padding-left: 6mm;">
+    <li>Work in 90-minute focus blocks followed by 15-20 minute breaks</li>
+    <li>During breaks: move, hydrate, look at distant objects</li>
+    <li>Notice your natural productivity cycles and schedule accordingly</li>
+    <li>The last 15 minutes of a focus block often produces your best work (when the deadline awareness kicks in)</li>
+  </ul>
+
+  <div class="insight">
+    <span class="label">The 90-Minute Rule</span>
+    <p>Rather than fighting through fatigue, recognize it as a signal that your ultradian cycle is ending. Take the break. You'll return with renewed capacity. Fighting through breaks leads to diminishing returns and accumulated fatigue.</p>
+  </div>
+
+  <div class="conclusion">
+    <h3><span class="num">06</span>Advanced Means Incremental</h3>
+    <p>These advanced techniques add 10-20% improvements on top of your solid foundation. Master the fundamentals first—environmental optimization, prime time protection, consistent routines—before adding these refinements.</p>
+  </div>
+</section>
+
+<!-- ============================================
+     PART 8: 30-DAY IMPLEMENTATION PLAN
+     ============================================ -->
+<section class="page" id="sec-implementation">
+  <div class="section-header">
+    <span class="section-num">Implementation</span>
+    <h2>Your 30-Day Transformation Plan</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">Knowledge without action is useless. This 30-day plan transforms your understanding into a functioning morning routine optimized for your chronotype.</p>
+
+  <h3>Week 1: Foundation (Days 1-7)</h3>
+  <p><strong>Goal:</strong> Establish your baseline and begin environmental changes</p>
+
+  <div class="checklist">
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Day 1-2: Track Your Current Pattern</strong>
+        <span>Begin the 14-day energy journal. Rate energy 1-10 every 2 hours from waking to sleep.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Day 3-4: Assess Your Environment</strong>
+        <span>Identify 3-5 environmental changes you can make this week. Light exposure, workspace setup, pre-sleep routine.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Day 5-7: Implement Light Changes</strong>
+        <span>Get bright light exposure within 30 minutes of waking. Use light therapy lamp or outdoor walk. Note how you feel.</span>
+      </div>
+    </li>
+  </div>
+
+  <h3>Week 2: Structure (Days 8-14)</h3>
+  <p><strong>Goal:</strong> Define your phase framework and begin prime time identification</p>
+
+  <div class="checklist">
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Day 8-10: Define Your Phases</strong>
+        <span>Map out your 4-phase structure based on your energy tracking. When does each phase naturally occur?</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Day 11-14: Protect Your Prime Time</strong>
+        <span>For these 4 days, protect your identified prime time block fiercely. No meetings, no email, single focus. Document what you accomplish.</span>
+      </div>
+    </li>
+  </div>
+
+  <h3>Week 3: Integration (Days 15-21)</h3>
+  <p><strong>Goal:</strong> Connect routine to professional demands</p>
+
+  <div class="checklist">
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Day 15-17: Workplace Communication</strong>
+        <span>If needed, have the flexibility conversation with your manager. Use the framework from Part 5.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Day 18-21: Social Boundary Testing</strong>
+        <span>Test your ability to protect your routine against social pressure. One declined invitation with an alternative is sufficient.</span>
+      </div>
+    </li>
+  </div>
+
+  <h3>Week 4: Optimization (Days 22-30)</h3>
+  <p><strong>Goal:</strong> Refine based on data and prepare for long-term success</p>
+
+  <div class="checklist">
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Day 22-25: Data Review</strong>
+        <span>Review your 14-day journal. When is your true prime time? What patterns emerge?</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Day 26-28: Routine Refinement</strong>
+        <span>Adjust your phase timings based on data. Your initial guesses may have been off—correct them now.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Day 29-30: Long-Term Planning</strong>
+        <span>Create a sustainable system for the next 90 days. What will you keep? What will you adjust seasonally?</span>
+      </div>
+    </li>
+  </div>
+
+  <div class="highlight-box">
+    <h3>The Maintenance Mindset</h3>
+    <p>Your 30-day plan ends, but your night owl optimization never truly ends. Build a system that self-corrects: weekly review of energy data, monthly assessment of routine effectiveness, seasonal adjustment for changing light patterns.</p>
+  </div>
+
+  <div class="conclusion">
+    <h3><span class="num">07</span>30 Days to Transformation</h3>
+    <p>Most people who try to change their routines fail because they try to change everything at once. This plan is designed for sustainable change: one week of foundation, one week of structure, one week of integration, one week of optimization. After 30 days, you'll have data-backed routine that works with your biology.</p>
+  </div>
+</section>
+
+<!-- ============================================
+     RESOURCES AND NEXT STEPS
+     ============================================ -->
+<section class="page" id="sec-resources">
+  <div class="section-header">
+    <span class="section-num">Resources</span>
+    <h2>Resources and Next Steps</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <h3>Your Product Components</h3>
+  <p>This digital product package includes additional resources to support your implementation:</p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Resource</th>
+        <th>Purpose</th>
+        <th>When to Use</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold">Quick Start Checklist</td>
+        <td>Condensed action items</td>
+        <td>First 24 hours</td>
+      </tr>
+      <tr>
+        <td class="bold">Chronotype Assessment Quiz</td>
+        <td>Detailed chronotype profiling</td>
+        <td>Week 1</td>
+      </tr>
+      <tr>
+        <td class="bold">30-Day Transformation Tracker</td>
+        <td>Daily tracking and accountability</td>
+        <td>Full 30 days</td>
+      </tr>
+      <tr>
+        <td class="bold">21 Email Templates</td>
+        <td>Workplace communication</td>
+        <td>As needed</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Further Reading</h3>
+  <p>If you want to dive deeper into the science of chronotypes:</p>
+
+  <ul style="margin: 0 0 5mm 0; padding-left: 6mm;">
+    <li><strong>"Internal Time"</strong> by Till Roenneberg — The definitive text on chronotypes</li>
+    <li><strong>"Why We Sleep"</strong> by Matthew Walker — Comprehensive sleep science</li>
+    <li><strong>"The Power of When"</strong> by Michael Breus — Chronotype-specific advice</li>
+  </ul>
+
+  <h3>Your Next Actions</h3>
+  <p>Before implementing anything else:</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>Complete the Chronotype Assessment</h4>
+        <p>Use the quiz in your package to get your specific chronotype profile.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>Start Your Energy Journal</h4>
+        <p>Begin tracking today. You need 14 days of data before optimizing.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>Make One Environmental Change</h4>
+        <p>Don't try to change everything at once. Pick one: light exposure, caffeine timing, or workspace setup.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="label">Remember</span>
+    <p>You are not broken. You are not lazy. You are a night owl trying to function in a morning-person world. This guide gives you the tools to stop fighting your biology and start leveraging it. Your natural rhythm is not a limitation—it's a competitive advantage when properly optimized.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi amber">
+      <div class="label">Your Biology</div>
+      <div class="value">Not a Bug</div>
+      <div class="desc">it's a feature to optimize</div>
+    </div>
+    <div class="kpi green">
+      <div class="label">Your Prime Time</div>
+      <div class="value">Discoverable</div>
+      <div class="desc">through tracking and data</div>
+    </div>
+    <div class="kpi purple">
+      <div class="label">Your Routine</div>
+      <div class="value">Designable</div>
+      <div class="desc">around your energy patterns</div>
+    </div>
+    <div class="kpi blue">
+      <div class="label">Your Success</div>
+      <div class="value">Achievable</div>
+      <div class="desc">with consistent implementation</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FINAL PAGE
+     ============================================ -->
+<section class="page final-page">
+  <h2>Begin Your Transformation</h2>
+  <p>Your chronotype is not a character flaw—it's a biological reality. This guide gives you the knowledge and tools to work with that reality, not against it.</p>
+  <div class="final-badge">Optimize Your Prime Time</div>
+  <p style="margin-top: 10mm; font-size: 9pt; color: var(--muted);">Morning Routine Design for Night Owls v1.0</p>
+  <p style="font-size: 8pt; color: var(--muted); margin-top: 3mm;">Personal use license. Redistribution prohibited.</p>
+</section>
+
+<!-- ============================================
+     CHART.JS INITIALIZATION
+     ============================================ -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+  Chart.defaults.animation = false;
+  Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif';
+  Chart.defaults.font.size = 9;
+  Chart.defaults.color = '#6B6B7B';
+
+  // Energy Pattern Chart
+  const energyCtx = document.getElementById('energyChart');
+  if (energyCtx) {
+    new Chart(energyCtx, {
+      type: 'line',
+      data: {
+        labels: ['4AM', '6AM', '8AM', '10AM', '12PM', '2PM', '4PM', '6PM', '8PM', '10PM'],
+        datasets: [
+          {
+            label: 'Morning Lark',
+            data: [4, 7, 9, 10, 8, 6, 4, 3, 2, 1],
+            borderColor: '#2E7D32',
+            backgroundColor: 'rgba(46, 125, 50, 0.1)',
+            tension: 0.4,
+            fill: true
+          },
+          {
+            label: 'Night Owl',
+            data: [1, 1, 3, 5, 7, 9, 10, 9, 7, 4],
+            borderColor: '#E8A020',
+            backgroundColor: 'rgba(232, 160, 32, 0.1)',
+            tension: 0.4,
+            fill: true
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { usePointStyle: true, padding: 15 }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 10,
+            title: { display: true, text: 'Alertness Level', font: { size: 9 } }
+          }
+        }
+      }
+    });
+  }
+
+  // Light Optimization Timeline
+  const lightCtx = document.getElementById('lightChart');
+  if (lightCtx) {
+    new Chart(lightCtx, {
+      type: 'bar',
+      data: {
+        labels: ['6AM', '8AM', '10AM', '12PM', '2PM', '4PM', '6PM', '8PM', '10PM'],
+        datasets: [{
+          label: 'Light Exposure (minutes)',
+          data: [0, 20, 10, 5, 5, 5, 2, 0, 0],
+          backgroundColor: function(context) {
+            const value = context.raw;
+            if (value >= 15) return '#E8A020';
+            if (value >= 5) return '#F5C860';
+            return '#D4D4DC';
+          },
+          borderRadius: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: 'Minutes of Bright Light', font: { size: 9 } }
+          }
+        }
+      }
+    });
+  }
+
+  // Nap Chart - Post-Lunch Dip
+  const napCtx = document.getElementById('napChart');
+  if (napCtx) {
+    new Chart(napCtx, {
+      type: 'line',
+      data: {
+        labels: ['9AM', '11AM', '1PM', '3PM', '5PM', '7PM', '9PM'],
+        datasets: [{
+          label: 'Alertness',
+          data: [6, 8, 5, 7, 9, 10, 8],
+          borderColor: '#E8A020',
+          backgroundColor: 'rgba(232, 160, 32, 0.2)',
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          annotation: {
+            annotations: {
+              box1: {
+                type: 'box',
+                xMin: 2,
+                xMax: 3,
+                backgroundColor: 'rgba(232, 160, 32, 0.2)',
+                label: { content: 'Nap Window', enabled: true }
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 10
+          }
+        }
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

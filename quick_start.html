@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Start Checklist - Night Owl Morning Routine</title>
+  <style>
+    :root {
+      --accent: #FF7043;
+      --accent-light: #FFAB91;
+      --ink: #1A1A2E;
+      --muted: #6B6B7B;
+      --rule: #D4D4DC;
+      --paper: #FAFAFA;
+    }
+
+    @page { size: A4 portrait; margin: 14mm 12mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--paper);
+      margin: 0;
+      padding: 0;
+    }
+
+    @media screen {
+      html { background: #d0d0d0; }
+      body { margin: 0; padding: 20px 0; }
+      body > section {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto 20px;
+        background: #fff;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+    }
+
+    .page {
+      page-break-after: always;
+      padding: 20mm 20mm 15mm 20mm;
+      min-height: 268mm;
+    }
+
+    .page:last-child { page-break-after: auto; }
+
+    .cover {
+      height: 268mm;
+      background: linear-gradient(135deg, #1A1A2E 0%, #5C3020 50%, #1A1A2E 100%);
+      color: #F0EDE6;
+      padding: 35mm 25mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -30mm;
+      right: -20mm;
+      width: 180mm;
+      height: 180mm;
+      background: radial-gradient(circle, rgba(255,112,67,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .cover-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 4px 12px;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .cover h1 {
+      font-size: 36pt;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0;
+      color: #FFFFFF;
+    }
+
+    .cover .subtitle {
+      font-size: 13pt;
+      line-height: 1.5;
+      color: var(--accent-light);
+      margin-top: 15mm;
+    }
+
+    .cover-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .meta-stats {
+      display: flex;
+      gap: 25mm;
+    }
+
+    .meta-stat { text-align: center; }
+    .meta-stat .num { font-size: 28pt; font-weight: 700; color: var(--accent); }
+    .meta-stat .lbl { font-size: 7pt; text-transform: uppercase; letter-spacing: 1px; color: rgba(240,237,230,0.7); margin-top: 2mm; }
+
+    .section-header { margin-bottom: 8mm; }
+    .section-num { display: block; font-size: 7pt; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 3mm; }
+    h2 { font-size: 20pt; font-weight: 700; color: var(--ink); margin: 0 0 3mm 0; }
+    .section-line { height: 2px; background: var(--accent); margin-bottom: 8mm; width: 40mm; }
+
+    .lead { font-size: 11pt; color: var(--muted); line-height: 1.5; margin-bottom: 8mm; }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 6mm 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 4mm;
+      padding: 4mm 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .checkbox {
+      width: 6mm;
+      height: 6mm;
+      border: 2px solid var(--accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+      margin-top: 1mm;
+    }
+
+    .checklist li .text { flex: 1; }
+    .checklist li strong { display: block; margin-bottom: 1mm; font-size: 11pt; }
+    .checklist li span { font-size: 9pt; color: var(--muted); }
+
+    .milestone {
+      background: #FFF3E0;
+      border-left: 4px solid var(--accent);
+      padding: 6mm 8mm;
+      margin: 8mm 0;
+      page-break-inside: avoid;
+    }
+
+    .milestone .label {
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 3mm;
+    }
+
+    .milestone h4 { margin: 0 0 3mm 0; font-size: 12pt; }
+    .milestone p { margin: 0; font-size: 9pt; color: var(--muted); }
+
+    .quick-box {
+      background: #F5F5F5;
+      border-radius: 4px;
+      padding: 6mm 8mm;
+      margin: 6mm 0;
+      border-left: 4px solid var(--muted);
+    }
+
+    .quick-box h4 { margin: 0 0 4mm 0; }
+
+    .quick-box ul {
+      margin: 0;
+      padding-left: 5mm;
+      font-size: 9pt;
+    }
+
+    .quick-box li { margin-bottom: 2mm; }
+
+    .insight {
+      background: #FFF8E1;
+      border-left: 4px solid #FFC107;
+      padding: 6mm 8mm;
+      margin: 6mm 0;
+    }
+
+    .insight .label {
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #F57C00;
+      display: block;
+      margin-bottom: 3mm;
+    }
+
+    .final-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 268mm;
+      padding: 20mm;
+    }
+
+    .final-page h2 { font-size: 22pt; font-weight: 700; color: var(--ink); margin-bottom: 6mm; }
+    .final-page p { font-size: 11pt; color: var(--muted); max-width: 130mm; margin-bottom: 10mm; }
+
+    .action-badge {
+      background: var(--accent);
+      color: white;
+      padding: 8mm 12mm;
+      border-radius: 4px;
+      font-size: 14pt;
+      font-weight: 700;
+    }
+
+    .two-col {
+      column-count: 2;
+      column-gap: 8mm;
+    }
+  </style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<section class="cover">
+  <span class="cover-tag">Quick Start Guide</span>
+  <h1>Quick Start Checklist</h1>
+  <p class="subtitle">Your 10-point action plan for implementing your night owl morning routine. Start here for immediate results.</p>
+  <div class="cover-meta">
+    <div class="meta-stats">
+      <div class="meta-stat">
+        <div class="num">10</div>
+        <div class="lbl">Action Items</div>
+      </div>
+      <div class="meta-stat">
+        <div class="num">5</div>
+        <div class="lbl">Days to Start</div>
+      </div>
+    </div>
+    <div class="meta-stat">
+      <div class="lbl" style="color: rgba(240,237,230,0.6);">Night Owl Series</div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Introduction</span>
+    <h2>Start Here: Your First 5 Days</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <p class="lead">This checklist gives you the fastest path to implementing your night owl morning routine. Complete these 10 action items over 5 days to establish your foundation.</p>
+
+  <div class="quick-box">
+    <h4>Before You Begin</h4>
+    <ul>
+      <li>Print this checklist and keep it visible</li>
+      <li>Set reminders on your phone for tracking tasks</li>
+      <li>Clear your schedule for the next 5 days to focus on implementation</li>
+      <li>Accept that some disruption is normal—this is temporary</li>
+    </ul>
+  </div>
+
+  <div class="insight">
+    <span class="label">Remember</span>
+    <p>This isn't about becoming a morning person—it's about optimizing your morning routine to match your biology. If something doesn't feel right, adjust. This is your routine, designed for you.</p>
+  </div>
+</section>
+
+<!-- DAY 1-2 -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Days 1-2</span>
+    <h2>Foundation Phase</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <div class="milestone">
+    <span class="label">Milestone</span>
+    <h4>Establish Your Baseline</h4>
+    <p>Complete your energy journal pattern and begin understanding your natural rhythm</p>
+  </div>
+
+  <div class="checklist">
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Start Your Energy Journal</strong>
+        <span>Set reminders every 2 hours. Rate energy from 1-10. Do this for at least 14 days total.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Note Your Natural Sleep-Wake Pattern</strong>
+        <span>On days 1-2, let yourself sleep and wake naturally (no alarms). Write down the times.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Identify Your Prime Time Window</strong>
+        <span>Based on your observations, identify when you feel most alert. Write this down.</span>
+      </div>
+    </li>
+  </div>
+
+  <h3>Quick Assessment: Are You a Night Owl?</h3>
+  <div class="two-col">
+    <div>
+      <p style="font-size: 9pt; margin-bottom: 3mm;"><strong>Check these signs:</strong></p>
+      <ul style="margin: 0; padding-left: 5mm; font-size: 9pt;">
+        <li>I naturally stay up past midnight</li>
+        <li>Morning meetings feel brutal</li>
+        <li>My best work happens in afternoon/evening</li>
+        <li>I need lots of coffee to function early</li>
+        <li>Weekend sleep-in feels necessary</li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-size: 9pt; margin-bottom: 3mm;"><strong>If you checked 3+:</strong></p>
+      <p style="font-size: 9pt;">You're likely a night owl. This guide is for you. Continue with the checklist.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 3 -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Day 3</span>
+    <h2>Environment Phase</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <div class="milestone">
+    <span class="label">Milestone</span>
+    <h4>Optimize Your Environment</h4>
+    <p>Make physical changes that support your biological prime time</p>
+  </div>
+
+  <div class="checklist">
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Set Up Morning Light Exposure</strong>
+        <span>Get a light therapy lamp (10,000 lux) or commit to 20-minute outdoor walk within 30 min of waking.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Create a Morning Hydration Station</strong>
+        <span>Place a full water bottle by your bed. Commit to drinking 16+ oz before caffeine.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Move Your Caffeine Timing</strong>
+        <span>No coffee for first 90 minutes after waking. Set a phone reminder if needed.</span>
+      </div>
+    </li>
+  </div>
+
+  <div class="quick-box">
+    <h4>Light Optimization Rules</h4>
+    <ul>
+      <li><strong>Morning:</strong> Bright light = wake-up signal</li>
+      <li><strong>Evening:</strong> Dim lights = sleep preparation</li>
+      <li><strong>Work:</strong> Position near windows during the day</li>
+      <li><strong>Night:</strong> Blue light filter on all devices after 9 PM</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DAY 4 -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Day 4</span>
+    <h2>Structure Phase</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <div class="milestone">
+    <span class="label">Milestone</span>
+    <h4>Define Your Four Phases</h4>
+    <p>Create your personalized morning structure based on your energy patterns</p>
+  </div>
+
+  <div class="checklist">
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Map Your Four Phases</strong>
+        <span>Define: Awakening (30-60 min) | Preparation (30-60 min) | Ramp-Up (60-90 min) | Prime Time (2-4 hrs)</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Schedule Your First Phase</strong>
+        <span>Pick your wake time. Plan light, water, movement for first 60 minutes.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Identify Your "Do Not Disturb" Window</strong>
+        <span>Block off your identified prime time on your calendar. This is non-negotiable.</span>
+      </div>
+    </li>
+  </div>
+
+  <div class="insight">
+    <span class="label">The Prime Time Protection Rule</span>
+    <p>During your prime time: No meetings. No email. No chat. Single focus on your most important work. This is your most valuable productivity window—protect it like you would a client meeting.</p>
+  </div>
+</section>
+
+<!-- DAY 5 -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Day 5</span>
+    <h2>Integration Phase</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <div class="milestone">
+    <span class="label">Milestone</span>
+    <h4>Connect Routine to Reality</h4>
+    <p>Test your routine against real-world obligations and refine</p>
+  </div>
+
+  <div class="checklist">
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Test One Flexibility Request</strong>
+        <span>If needed, send ONE message to ONE person requesting schedule accommodation.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Set One Social Boundary</strong>
+        <span>Decline ONE early morning social event this week with an alternative time.</span>
+      </div>
+    </li>
+    <div class="checkbox"></div>
+    <li>
+      <div class="text">
+        <strong>Document Your First Week</strong>
+        <span>Write down: What worked? What didn't? What's your natural wake time? What's your prime time?</span>
+      </div>
+    </li>
+  </div>
+
+  <div class="quick-box">
+    <h4>The 5-Day Summary Questions</h4>
+    <ul>
+      <li>What time did you naturally wake each day?</li>
+      <li>When did you feel most alert?</li>
+      <li>What was hardest to implement?</li>
+      <li>What produced the biggest benefit?</li>
+      <li>What needs adjustment next week?</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ESSENTIAL DOs AND DON'Ts -->
+<section class="page">
+  <div class="section-header">
+    <span class="section-num">Reference</span>
+    <h2>Essential Do's and Don'ts</h2>
+  </div>
+  <div class="section-line"></div>
+
+  <div class="two-col">
+    <div>
+      <h3 style="color: #2E7D32; margin-bottom: 5mm;">DO</h3>
+      <ul style="margin: 0; padding-left: 5mm; font-size: 9pt;">
+        <li><strong>Track your energy patterns</strong> for at least 14 days</li>
+        <li><strong>Get light immediately</strong> upon waking</li>
+        <li><strong>Hydrate before caffeine</strong> every single day</li>
+        <li><strong>Protect your prime time</strong> with calendar blocks</li>
+        <li><strong>Start gradual</strong>—don't try to change everything at once</li>
+        <li><strong>Be flexible</strong>—some days will be different</li>
+        <li><strong>Focus on your biology</strong>, not productivity culture</li>
+        <li><strong>Experiment</strong>—find what works for YOUR rhythm</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color: #C62828; margin-bottom: 5mm;">DON'T</h3>
+      <ul style="margin: 0; padding-left: 5mm; font-size: 9pt;">
+        <li><strong>Force 5 AM wake-ups</strong>—this defeats the purpose</li>
+        <li><strong>Skip the light exposure</strong>—it's non-negotiable</li>
+        <li><strong>Work during prime time</strong> unless it's deep work</li>
+        <li><strong>Compare yourself</strong> to morning people</li>
+        <li><strong>Try to do everything</strong> at once</li>
+        <li><strong>Give up after one bad day</strong>—consistency > perfection</li>
+        <li><strong>Neglect sleep quality</strong>—it affects everything</li>
+        <li><strong>Skip the energy journal</strong>—it's your foundation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="label">The Night Owl Promise</span>
+    <p>By implementing even 70% of these items consistently, you'll see meaningful improvements in your productivity and energy levels within 2-3 weeks. Give yourself time to adapt—your biology didn't change overnight, and it won't change overnight again.</p>
+  </div>
+</section>
+
+<!-- FINAL PAGE -->
+<section class="page final-page">
+  <h2>Start Your Transformation</h2>
+  <p>You've got the checklist. You've got the plan. Now it's time to implement. Day 1 starts when you finish reading this.</p>
+  <div class="action-badge">Begin Day 1</div>
+  <p style="margin-top: 10mm; font-size: 9pt; color: var(--muted);">Remember: This is a marathon, not a sprint</p>
+  <p style="font-size: 8pt; color: var(--muted); margin-top: 3mm;">Part of the Night Owl Morning Routine Series</p>
+</section>
+
+</body>
+</html>
